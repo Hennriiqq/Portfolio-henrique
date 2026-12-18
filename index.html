@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Carlos Henrique Leite — Desenvolvedor FullStack Júnior</title>
+    <meta
+      name="description"
+      content="Portfólio de Carlos Henrique Leite, desenvolvedor FullStack júnior em formação, estudante de ADS na UNINASSAU, em Fortaleza-CE. Projetos com React, TypeScript e JavaScript."
+    />
+    <meta name="author" content="Carlos Henrique Leite" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F4F1EB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)" />
+
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Carlos Henrique Leite" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="Carlos Henrique Leite — Desenvolvedor FullStack Júnior" />
+    <meta
+      property="og:description"
+      content="Portfólio de Carlos Henrique Leite, desenvolvedor FullStack júnior em formação, estudante de ADS na UNINASSAU, em Fortaleza-CE. Projetos com React, TypeScript e JavaScript."
+    />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Carlos Henrique Leite — Desenvolvedor FullStack Júnior. Portfólio." />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Carlos Henrique Leite — Desenvolvedor FullStack Júnior" />
+    <meta
+      name="twitter:description"
+      content="Portfólio de Carlos Henrique Leite, desenvolvedor FullStack júnior em formação, estudante de ADS na UNINASSAU, em Fortaleza-CE."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+    <meta name="twitter:image:alt" content="Carlos Henrique Leite — Desenvolvedor FullStack Júnior. Portfólio." />
+
+    <script>
+      // Evita flash de tema/idioma antes do React montar. Padrão: claro suave + pt-BR.
+      (function () {
+        try {
+          var theme = localStorage.getItem("chl-theme");
+          document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+          var locale = localStorage.getItem("chl-locale");
+          if (locale === "en") document.documentElement.setAttribute("lang", "en");
+        } catch (e) {
+          /* armazenamento indisponível: mantém os padrões */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: 'Archivo Black', 'Arial Black', sans-serif; color: #1b1a17; background: #f4f1eb">
+        Este portfólio precisa de JavaScript para exibir o carrossel de projetos e o formulário de contato.
+        Carlos Henrique Leite — desenvolvedor FullStack júnior, Fortaleza-CE.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

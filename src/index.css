@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+/* Tema via atributo data-theme no <html>; as cores semânticas apontam para variáveis CSS,
+   então a troca de tema é instantânea e não exige variantes dark: espalhadas pelo markup. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --paper: #f4f1eb;
+  --surface: #faf8f4;
+  --ink: #1b1a17;
+  --muted: #6f6b64;
+  --line: #ded9cf;
+  --accent: #c487e7;
+  --accent-ink: #faf8f4;
+  /* Nome gigante do hero atrás do retrato: roxo aprofundado no claro para passar de 3:1 no paper. */
+  --name: color-mix(in srgb, var(--accent) 78%, var(--ink));
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #141312;
+  --surface: #1c1b18;
+  --ink: #ede9e1;
+  --muted: #a39d93;
+  --line: #2e2c27;
+  --accent: #c487e7;
+  --accent-ink: #141312;
+  /* No escuro o acento claro já contrasta ~7:1 com o paper. */
+  --name: var(--accent);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-name: var(--name);
+  /* Fundo fixo dos ícones coloridos da Stack (não muda com o tema). */
+  --color-tile: #faf8f4;
+
+  /* Archivo Black (arquivo oficial do Google Fonts, auto-hospedado via Fontsource) no site inteiro.
+     Só existe o peso 400: font-synthesis-weight: none evita "negrito falso" nas classes font-medium/semibold;
+     o itálico sintético continua liberado para as palavras de destaque. */
+  --font-display: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Archivo Black", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--paper);
+    /* Archivo Black tem apenas o peso 400 — pesos maiores viram negrito sintético (borrado). */
+    font-synthesis-weight: none;
+    /* O deslocamento das âncoras vem de scroll-mt-20 nas seções (80 px = cabeçalho de 72 px + respiro). */
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    transition:
+      background-color 0.5s var(--ease-expo),
+      color 0.5s var(--ease-expo);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* Largura e respiro horizontais padrão do site. */
+@utility shell {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4.2vw, 3.75rem);
+}
+
+/* Rótulo micro em caixa alta (índices de seção, metadados). */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* Trama diagonal discreta: fundo do espaço reservado da foto no hero enquanto ela não chega. */
+@utility diag-lines {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ink) 7%, transparent) 0,
+    color-mix(in srgb, var(--ink) 7%, transparent) 1px,
+    transparent 1px,
+    transparent 11px
+  );
+}
+
+/* Cursor customizado: só em dispositivos com ponteiro fino. Campos de texto mantêm o cursor nativo. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-custom-cursor="on"],
+  html[data-custom-cursor="on"] * {
+    cursor: none !important;
+  }
+
+  html[data-custom-cursor="on"] input,
+  html[data-custom-cursor="on"] textarea,
+  html[data-custom-cursor="on"] select {
+    cursor: auto !important;
+  }
+}
+
+/* Lista sr-only do ArcGallery: continua escondida para leitores de tela, mas aparece como
+   uma faixa de links quando recebe foco pelo teclado — assim o foco fica visível. */
+.arc-list:focus-within {
+  /* fixed: fica sempre visível no rodapé da janela, mesmo com a seção deslocada pelo cabeçalho fixo. */
+  position: fixed;
+  left: 50%;
+  bottom: clamp(0.75rem, 3vh, 1.6rem);
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  width: max-content;
+  max-width: min(92vw, 48rem);
+  height: auto;
+  margin: 0;
+  padding: 0.4rem;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+  z-index: 30;
+  border-radius: 28px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 22px 48px -26px rgba(20, 19, 18, 0.45);
+}
+
+.arc-list:focus-within li {
+  display: flex;
+}
+
+.arc-list:focus-within a,
+.arc-list:focus-within span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.arc-list:focus-within span[data-pending] {
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  padding-block: calc(0.5rem - 1px);
+}
+
+.arc-list:focus-within a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.arc-list:focus-within a[aria-current="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Reduced motion: zera animações/transições CSS decorativas. O Motion é tratado nos componentes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Telas baixas (notebooks 1366×768, 1280×720 etc.): o nome do hero cede um pouco de altura
+   para o hero caber na janela com a seta de scroll visível. */
+@media (min-width: 768px) and (max-height: 820px) {
+  #hero-nome {
+    font-size: min(15.8vw, 21.5vh);
+  }
+}
+
+/* Janelas ainda mais baixas (ex.: 1024×600, 1366×700): além do nome, os respiros verticais encolhem. */
+@media (min-width: 768px) and (max-height: 700px) {
+  #hero-nome {
+    font-size: min(15.8vw, 20vh);
+  }
+
+  #inicio > .shell {
+    padding-top: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  #inicio .hero-stage {
+    padding-block: 0.5rem;
+  }
+
+  #inicio .hero-phrase {
+    margin-top: 0;
+  }
+
+  #inicio .hero-bar {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+  }
+}
+
+/* Tablets em paisagem com janela muito baixa (768–1023 × ≤ 640): o nome cede mais altura
+   para a barra de CTAs, que abaixo de xl ocupa três linhas, caber na tela. */
+@media (min-width: 768px) and (max-width: 1023px) and (max-height: 640px) {
+  #hero-nome {
+    font-size: min(15.8vw, 16vh);
+  }
+
+  #inicio > .shell {
+    padding-bottom: 0.5rem;
+  }
+
+  #inicio .hero-stage {
+    padding-block: 0;
+  }
+
+  #inicio .hero-phrase {
+    line-height: 1.5;
+  }
+
+  #inicio .hero-bar {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  #inicio .hero-bar > div {
+    row-gap: 0.5rem;
+  }
+}
+
+/* Animações CSS pontuais (o estado final é sempre o visível). */
+@keyframes chl-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes chl-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes chl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Stack: duas faixas que correm em sentidos opostos. O trilho tem duas metades idênticas,
+   então -50% cai exatamente no começo da segunda metade e o laço não tem emenda. */
+@keyframes chl-marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes chl-marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.stack-marquee-track {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.stack-marquee-track[data-direction="left"] {
+  animation-name: chl-marquee-left;
+}
+
+.stack-marquee-track[data-direction="right"] {
+  animation-name: chl-marquee-right;
+}
+
+/* Pausa ao passar o mouse: dá tempo de ler o nome da tecnologia. */
+@media (hover: hover) {
+  .stack-marquee:hover .stack-marquee-track {
+    animation-play-state: paused;
+  }
+}

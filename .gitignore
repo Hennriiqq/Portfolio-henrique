@@ -1,0 +1,24 @@
+# dependências
+node_modules
+
+# build
+dist
+dist-ssr
+
+# ambiente (chaves do formulário e URL do site)
+.env
+.env.local
+.env.*.local
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# logs
+logs
+*.log
+npm-debug.log*

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="chl.">
+  <rect width="64" height="64" rx="14" fill="#F4F1EB"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#1B1A17" stroke-opacity="0.14" stroke-width="1.5"/>
+  <text x="31" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'Instrument Serif', serif" font-style="italic" font-size="34" letter-spacing="-1.5" fill="#1B1A17">chl</text>
+  <circle cx="51.5" cy="42" r="3" fill="#A84A2A"/>
+</svg>
