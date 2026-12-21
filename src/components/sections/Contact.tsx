@@ -11,7 +11,15 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { PendingBadge } from "@/components/ui/PendingBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { AlertIcon, ArrowUpRight, CheckIcon, CopyIcon } from "@/components/ui/icons";
+import {
+  AlertIcon,
+  ArrowUpRight,
+  CheckIcon,
+  CopyIcon,
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+} from "@/components/ui/icons";
 import type { Copy } from "@/data/copy";
 import { profile } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
@@ -26,21 +34,32 @@ type CopyState = "idle" | "copied" | "error";
 
 function ChannelRow({
   label,
+  icon,
   children,
   pending = false,
 }: {
   label: string;
+  icon: ReactNode;
   children: ReactNode;
   pending?: boolean;
 }) {
   return (
     <li
       className={cn(
-        "flex flex-col gap-2 border-t border-line py-5 last:border-b sm:flex-row sm:items-center sm:gap-5",
+        "flex flex-col gap-3 border-t border-line py-5 last:border-b sm:flex-row sm:items-center sm:gap-5",
         pending && "sm:py-4",
       )}
     >
-      <span className="eyebrow w-20 shrink-0 text-muted">{label}</span>
+      {/* Ícone no lugar do nome do canal; o texto fica só para leitores de tela. */}
+      <span className="flex shrink-0 items-center">
+        <span
+          aria-hidden="true"
+          className="grid size-11 place-items-center rounded-full border border-line bg-paper text-ink"
+        >
+          {icon}
+        </span>
+        <span className="sr-only">{label}</span>
+      </span>
       <div className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         {children}
       </div>
@@ -71,7 +90,11 @@ function EmailChannel({ t }: { t: Copy }) {
   const email = profile.email;
   if (!email) {
     return (
-      <ChannelRow label={t.contact.channels.email} pending>
+      <ChannelRow
+        label={t.contact.channels.email}
+        icon={<MailIcon className="text-[1.2rem]" />}
+        pending
+      >
         <PendingValue text={t.contact.emailPending} badge={t.badge.pending} />
       </ChannelRow>
     );
@@ -93,7 +116,7 @@ function EmailChannel({ t }: { t: Copy }) {
     copy === "copied" ? t.contact.copiedButton : copy === "error" ? t.contact.copyError : t.contact.copyButton;
 
   return (
-    <ChannelRow label={t.contact.channels.email}>
+    <ChannelRow label={t.contact.channels.email} icon={<MailIcon className="text-[1.2rem]" />}>
       <a
         href={`mailto:${email}`}
         className="min-w-0 text-[1.0625rem] font-medium break-all text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-accent"
@@ -124,6 +147,7 @@ function EmailChannel({ t }: { t: Copy }) {
 
 function SocialChannel({
   label,
+  icon,
   href,
   host,
   pendingText,
@@ -131,6 +155,7 @@ function SocialChannel({
   externalNote,
 }: {
   label: string;
+  icon: ReactNode;
   href: string | null;
   host: string;
   pendingText: string;
@@ -138,7 +163,7 @@ function SocialChannel({
   externalNote: string;
 }) {
   return (
-    <ChannelRow label={label} pending={!href}>
+    <ChannelRow label={label} icon={icon} pending={!href}>
       {href ? (
         <a
           href={href}
@@ -505,6 +530,7 @@ export function Contact() {
               <EmailChannel t={t} />
               <SocialChannel
                 label={t.contact.channels.github}
+                icon={<GitHubIcon className="text-[1.15rem]" />}
                 href={profile.github}
                 host={hostOf(profile.github)}
                 pendingText={t.contact.linkPending}
@@ -513,6 +539,7 @@ export function Contact() {
               />
               <SocialChannel
                 label={t.contact.channels.linkedin}
+                icon={<LinkedInIcon className="text-[1.1rem]" />}
                 href={profile.linkedin}
                 host={hostOf(profile.linkedin)}
                 pendingText={t.contact.linkPending}

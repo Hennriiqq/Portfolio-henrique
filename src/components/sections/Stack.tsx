@@ -10,8 +10,7 @@ import { renderMarkup } from "@/lib/markup";
 /**
  * Stack em duas faixas circulares que correm em sentidos opostos (referência "integration-hero"),
  * com as tecnologias reais do Carlos. Só nomes e ícones — sem níveis ou porcentagens inventados.
- * Enquanto a lista real não chega (pergunta 12), mostra apenas tecnologias citadas por ele
- * e um selo "Lista provisória — confirmar".
+ * O selo "Lista provisória — confirmar" só aparece se `stackDraft` voltar a true.
  */
 
 // Cada metade do trilho precisa ser mais larga que a seção para o laço não abrir buraco.

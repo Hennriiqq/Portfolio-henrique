@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "solid" | "outline" | "accent" | "text";
+export type ButtonVariant = "solid" | "outline" | "accent" | "icon" | "text";
 
 /** Classes compartilhadas por botões e links com aparência de botão. */
 export function buttonClasses(variant: ButtonVariant = "solid", className?: string): string {
@@ -12,6 +12,8 @@ export function buttonClasses(variant: ButtonVariant = "solid", className?: stri
     outline: "border border-ink/25 px-6 py-3.5 text-ink hover:border-ink hover:bg-ink hover:text-paper",
     // Pílula roxa: texto escuro fixo sobre o acento (≈ 7:1; o paper claro do tema ficaria em ≈ 2,6:1).
     accent: "bg-accent px-6 py-3.5 text-[#141312] hover:bg-ink hover:text-paper",
+    // Botão circular só de ícone (redes sociais): mesma pílula de acento, alvo de toque ≥ 44px.
+    icon: "size-11 bg-accent p-0 text-[#141312] hover:bg-ink hover:text-paper sm:size-12",
     text: "px-0 py-1 text-ink underline-offset-[6px] decoration-accent decoration-[1.5px] hover:underline",
   };
   return cn(base, variants[variant], className);

@@ -43,7 +43,7 @@ Portfólio pessoal de **Carlos Henrique Leite**, desenvolvedor FullStack júnior
 | **`@vitejs/plugin-react`** | Integração oficial do React com o Vite (Fast Refresh em dev, transformação JSX). |
 | **`@types/react`, `@types/react-dom`, `@types/node`** | Definições de tipos para o TypeScript (React e API do Node usada no `vite.config.ts`). |
 
-Ícones: conjunto inline próprio em `src/components/ui/icons.tsx` (sem dependência externa). Os ícones da seção Stack são as **logos coloridas oficiais** do conjunto Logos do Iconify, também inline em `src/components/ui/stack-icons.tsx` (gradientes com ids próprios, sem requisições externas), sobre um círculo de fundo claro fixo (`--color-tile`) que garante contraste das marcas nos dois temas. Não há biblioteca de UI, roteador nem cliente HTTP — o site é uma única página com âncoras.
+Ícones: conjunto inline próprio em `src/components/ui/icons.tsx` (sem dependência externa), incluindo os ícones de marca do LinkedIn e do GitHub e o de e-mail usados nas redes sociais do hero e da seção Sobre (`src/components/ui/SocialLinks.tsx`). Os ícones da seção Stack são as **logos oficiais** inline em `src/components/ui/stack-icons.tsx` (do conjunto Logos do Iconify e do Simple Icons; gradientes com ids próprios, sem requisições externas), sobre um círculo de fundo claro fixo (`--color-tile`) que garante contraste das marcas nos dois temas. Não há biblioteca de UI, roteador nem cliente HTTP — o site é uma única página com âncoras.
 
 ---
 
@@ -119,7 +119,7 @@ Todo o conteúdo textual e os dados pessoais ficam em `src/data/` — os compone
 | --- | --- |
 | `src/data/profile.ts` | Nome, linhas do nome gigante do hero (`nameLines`), idade, cidade, **foto do retrato no hero** (`photoUrl`), **e-mail**, **GitHub**, **LinkedIn**, **URL do currículo (PDF)** e a chave do Web3Forms (lida de `VITE_WEB3FORMS_KEY`). Campos `null` = pendente. |
 | `src/data/projects.ts` | Os 4 projetos (título, legenda = stack principal, imagem, **link**). Flags `projectDrafts.images` e `projectDrafts.links` controlam os selos de pendência. |
-| `src/data/stack.ts` | Tecnologias da seção Stack (nome + id do ícone, na ordem em que aparecem) e a flag `stackDraft`. A seção renderiza duas faixas com ícones circulares correndo em sentidos opostos, que pausam no hover e viram grade estática com `prefers-reduced-motion`; a lista acessível fica em `sr-only`. Para incluir uma tecnologia nova, adicione o logo colorido em `src/components/ui/stack-icons.tsx` (e o id em `StackIconId` e em `stackIconSizing`). |
+| `src/data/stack.ts` | Tecnologias da seção Stack (nome + id do ícone, na ordem em que aparecem) e a flag `stackDraft` (hoje `false`: lista definitiva com React, TypeScript, JavaScript, Vite, Tailwind CSS, Vercel, Next.js, Nest.js e Bootstrap). A seção renderiza duas faixas com ícones circulares correndo em sentidos opostos, que pausam no hover e viram grade estática com `prefers-reduced-motion`; a lista acessível fica em `sr-only`. Para incluir uma tecnologia nova, adicione o logo em `src/components/ui/stack-icons.tsx` (e o id em `StackIconId` e em `stackIconSizing`). |
 | `src/data/education.ts` | Formação (UNINASSAU, ADS, 4º período) e o array `experiences` (hoje vazio; se receber itens reais, eles aparecem automaticamente). |
 | `src/data/copy.ts` | **Todo** o texto da interface em pt-BR e inglês: navegação, hero, sobre, projetos, stack, formação, contato, formulário (incluindo mensagens de erro), rodapé e metadados. Também a flag `copyDrafts` (selos “Rascunho — revisar”). |
 | `src/data/site.ts` | URL do site, chaves de `localStorage`, ids e ordem das seções. |
@@ -132,8 +132,8 @@ Todo o conteúdo textual e os dados pessoais ficam em `src/data/` — os compone
 
 - `profile.photoUrl` preenchido → o espaço reservado do retrato no hero (trama diagonal, monograma `chl.` e selo “Foto pendente”) vira a foto real. Coloque o arquivo em `public/` (ex.: `public/foto.jpg`) e use `"/foto.jpg"`. **Formato ideal:** retrato vertical 5:6 (ex.: 900×1080 ou 1080×1296), rosto na metade superior/central — o card aplica `object-cover` e cantos arredondados.
 - `profile.email` preenchido → a linha de e-mail vira link `mailto:` com botão **Copiar** (com estados “Copiado”/“Falha ao copiar”).
-- `profile.github` / `profile.linkedin` preenchidos → viram links externos com o domínio como texto.
-- `profile.cvUrl` preenchido → o botão **Currículo** no hero passa a abrir o PDF em nova aba (hoje fica desabilitado com o selo “PDF pendente”).
+- `profile.github` / `profile.linkedin` preenchidos → viram links externos na seção Contato com um **ícone de canal** no lugar do nome (o domínio segue como texto do link) e o ícone de e-mail entra junto; ativam também os botões de ícone **LinkedIn** e **GitHub** do hero e os ícones de redes da seção Sobre. Se voltarem a `null`, os botões do hero ficam desabilitados com o selo “Link pendente”/“Links pendentes” e o ícone some do Sobre.
+- `profile.cvUrl` preenchido → o botão **Currículo** no hero passa a abrir o arquivo em nova aba (hoje aponta para `/Curriculo.CH.png`; para PDF, salve `public/Curriculo.CH.pdf` e troque o valor para `/Curriculo.CH.pdf`). O arquivo fica em `public/`, mas o caminho **não** leva `/public` — o Vite serve `public/` na raiz do site.
 - `projects[i].href` preenchido → o painel do carrossel e o card da grade passam a abrir o projeto em nova aba; `projectDrafts.links = false` remove o selo `[LINK PENDENTE]`.
 - Prints reais em `public/projects/` → troque os arquivos mantendo os nomes (ou ajuste `image` em `projects.ts`) e mude `projectDrafts.images = false` para remover o selo `[PRINT PENDENTE]`. **Mantenha o conteúdo importante centralizado:** o shader do carrossel aplica um zoom de ~1,38× e corta as bordas da imagem.
 - `stackDraft = false` → remove o selo “Lista provisória — confirmar”.
@@ -146,11 +146,11 @@ Todo o conteúdo textual e os dados pessoais ficam em `src/data/` — os compone
 Tudo abaixo está pendente de envio/aprovação do Carlos e está **sinalizado na interface**:
 
 - [ ] **E-mail** para contato → `profile.email` (`src/data/profile.ts`).
-- [ ] **GitHub** e **LinkedIn** → `profile.github` e `profile.linkedin`.
-- [ ] **Currículo em PDF** → subir o arquivo (ex.: `public/curriculo.pdf`) e preencher `profile.cvUrl`.
+- [x] **GitHub** e **LinkedIn** → `profile.github` (`https://github.com/Hennriiqq`) e `profile.linkedin` (`https://www.linkedin.com/in/carlos-henrique-leite-b5216236a`) — ativos no hero e na seção Contato.
+- [ ] **Currículo em PDF** → o botão já abre `public/Curriculo.CH.png`; para virar PDF, salve `public/Curriculo.CH.pdf` e troque `profile.cvUrl` para `/Curriculo.CH.pdf`.
 - [ ] **Links dos 4 projetos** → `href` em `src/data/projects.ts` (e `projectDrafts.links = false`).
 - [ ] **Prints reais dos 4 projetos** (WebP 3:2) → substituir `public/projects/{dashboard,chronos,radar-clima,lista-tarefas}.webp` (e `projectDrafts.images = false`).
-- [ ] **Lista completa da stack** (somente nomes) → `src/data/stack.ts` (e `stackDraft = false`).
+- [x] **Lista completa da stack** (somente nomes) → `src/data/stack.ts` com React, TypeScript, JavaScript, Vite, Tailwind CSS, Vercel, Next.js, Nest.js e Bootstrap (`stackDraft = false`, sem selo de rascunho).
 - [ ] **Chave do Web3Forms** → `VITE_WEB3FORMS_KEY` no `.env` (e nas variáveis da Vercel).
 - [ ] **Aprovação dos textos redigidos** (frase do hero e texto do Sobre, marcados como “Rascunho — revisar”) → revisar `src/data/copy.ts` e mudar `copyDrafts` para `false`.
 - [ ] **Revisão da tradução em inglês** → `en` em `src/data/copy.ts` (tradução feita por mim, pergunta 19).
@@ -164,15 +164,15 @@ Tudo abaixo está pendente de envio/aprovação do Carlos e está **sinalizado n
 
 ## O hero
 
-A composição segue a referência enviada ("nome gigante atrás do retrato") adaptada à paleta quente, ao Archivo Black e ao nome completo do Carlos:
+A composição segue a referência enviada ("nome gigante atrás do retrato, cargo e redes abaixo") adaptada à paleta quente, ao Archivo Black e ao nome do Carlos:
 
-- **Nome como fundo:** `profile.nameLines` (Carlos / Henrique / Leite.) em três linhas gigantes em `font-display` (`#hero-nome`), cor `text-name` (`--name`: roxo aprofundado no tema claro, acento puro no escuro). A última linha é itálica com ponto de acento — o itálico é sintético (o pacote `@fontsource/archivo-black` só traz o peso 400 romano; `font-synthesis-weight: none` preserva o itálico).
-- **Retrato na frente:** card 5:6 centralizado em `z-10`, na mesma célula de CSS Grid do nome. Com `profile.photoUrl` mostra a foto (`object-cover`); sem ela, um espaço reservado com trama diagonal (`diag-lines`), monograma `chl.` e o selo **Foto pendente**.
-- **Chip de cargo:** pílula `bg-ink text-paper` com um traço de acento logo abaixo do retrato ("Desenvolvedor FullStack Júnior").
-- **Frase curta** centralizada abaixo do palco, com o selo “Rascunho — revisar” enquanto `copyDrafts.heroPhrase` for `true`.
+- **Nome como fundo:** `profile.nameLines` (Carlos / Henrique.) em duas linhas gigantes em `font-display` (`#hero-nome`), cor `text-name` (`--name`: roxo aprofundado no tema claro, acento puro no escuro). O tamanho é `min(15.4vw, 30vh)` no mobile e `min(15.8vw, 30vh)` a partir de `md` — a linha mais larga ("HENRIQUE.") ocupa ~95vw, como na referência, sem estourar a viewport em telas grandes. A última linha é itálica com ponto de acento — o itálico é sintético (o pacote `@fontsource/archivo-black` só traz o peso 400 romano; `font-synthesis-weight: none` preserva o itálico).
+- **Retrato na frente:** card 5:6 centralizado em `z-10`, na mesma célula de CSS Grid do nome (nome e retrato ficam centralizados um sobre o outro); largura `min(16vw + 5.5rem, 36vh)`, com teto em `vh` para telas baixas. Com `profile.photoUrl` mostra a foto (`object-cover`); sem ela, um espaço reservado com trama diagonal (`diag-lines`), monograma `chl.` e o selo **Foto pendente**.
+- **Chip de cargo:** pílula `bg-ink text-paper` com um traço de acento logo abaixo do palco ("Desenvolvedor FullStack Júnior"); no mobile ela compacta (fonte, padding e tracking menores) para caber até em 320px.
+- **Redes sociais:** dois botões circulares de acento **só com ícone** (LinkedIn e GitHub) centralizados logo abaixo do chip — sem nomes visíveis; o nome fica em `aria-label`/`title` (e o aviso de nova aba no `aria-label`). Com `profile.linkedin` / `profile.github` preenchidos (estado atual), são links externos (`target="_blank"`, `rel="noopener noreferrer"`); se algum voltar a `null`, o botão correspondente fica desabilitado com o selo **Link pendente** / **Links pendentes** logo abaixo.
 - **Barra de CTAs:** em `xl+`, **Contato** (pílula de acento) e **Currículo** à esquerda, a seta **Role para explorar** no centro e **Projetos** (pílula de acento) à direita, sobre uma linha divisória. Abaixo de `xl`, os botões centralizam em linhas (Contato + Projetos, Currículo + selo, seta). Contato, Projetos e a seta usam as âncoras suaves do Lenis; o currículo, enquanto `profile.cvUrl` for `null`, fica desabilitado com o selo **PDF pendente**.
-- **Alturas:** em telas baixas (`max-height: 820px` e `700px`, a partir de `md`), o tamanho do nome é limitado por `vh` (`#hero-nome` em `src/index.css`) e os respiros verticais encolhem para o hero caber na janela com a seta visível (1366×768, 1280×720, 1024×600…). Entre 768 e 1023 px de largura e até 640 px de altura, o nome e os respiros cedem um pouco mais para a barra de CTAs (que ali quebra em mais linhas) caber na tela. No celular (`< 768px`), o nome usa `min(15,4vw, 22vh)` e o card do retrato cresce proporcionalmente para caber o chip de cargo.
-- **Movimento:** após o preloader, cada linha do nome sobe por uma máscara (`overflow-hidden`) em cascata, o card entra com fade/escala e o resto em fade; o ponteiro move o nome (±9/7 px) e o retrato em sentido oposto (±14/10 px) com molas (`motion/react`), só em ponteiro fino. Com `prefers-reduced-motion`, tudo aparece estático e sem preloader.
+- **Alturas e respiros:** o hero usa `min-h-svh` com o palco em `flex-1` (cargo, redes e barra sempre no fluxo, sem margens negativas). Em telas baixas (`max-height: 820px` e `700px`, a partir de `md`), o nome, o chip, as redes, os respiros do `shell`/palco e a barra encolhem para o hero — incluindo o selo de pendência — caber na janela (1366×768, 1280×720, 1024×600…). Em celulares com pouca altura (`max-width: 767px` e `max-height: 700px`, ex.: 360×640), os mesmos respiros verticais diminuem para a barra de CTAs caber na primeira tela.
+- **Movimento:** após o preloader, cada linha do nome sobe por uma máscara (`overflow-hidden`) em cascata, o card entra com fade/escala e o resto (chip, redes, barra) em fade; o ponteiro move o nome (±9/7 px) e o retrato (±14/10 px) em sentido oposto com molas (`motion/react`), só em ponteiro fino. Com `prefers-reduced-motion`, tudo aparece estático e sem preloader.
 
 Para trocar a foto, veja [Como os placeholders se resolvem sozinhos](#onde-editar-cada-conteúdo).
 

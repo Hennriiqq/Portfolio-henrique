@@ -228,22 +228,70 @@
   }
 }
 
-/* Telas baixas (notebooks 1366×768, 1280×720 etc.): o nome do hero cede um pouco de altura
-   para o hero caber na janela com a seta de scroll visível. */
+/* Telas baixas (notebooks 1366×768, 1280×720 etc.): o nome cede um pouco de altura e os
+   respiros verticais encolhem para o hero (retrato + cargo + redes + barra) caber na janela. */
 @media (min-width: 768px) and (max-height: 820px) {
   #hero-nome {
-    font-size: min(15.8vw, 21.5vh);
-  }
-}
-
-/* Janelas ainda mais baixas (ex.: 1024×600, 1366×700): além do nome, os respiros verticais encolhem. */
-@media (min-width: 768px) and (max-height: 700px) {
-  #hero-nome {
-    font-size: min(15.8vw, 20vh);
+    font-size: min(15.8vw, 28vh);
   }
 
   #inicio > .shell {
-    padding-top: 1rem;
+    padding-top: 0.875rem;
+    padding-bottom: 0.75rem;
+  }
+
+  #inicio .hero-chip {
+    margin-top: 1.75rem;
+  }
+
+  #inicio .hero-social {
+    margin-top: 1.25rem;
+  }
+
+  #inicio .hero-bar {
+    margin-top: 0.875rem;
+    padding-top: 0.875rem;
+  }
+}
+
+/* Janelas ainda mais baixas (ex.: 1024×600, 1366×700): além do nome, chip, redes e respiros encolhem. */
+@media (min-width: 768px) and (max-height: 700px) {
+  #hero-nome {
+    font-size: min(15.8vw, 25vh);
+  }
+
+  #inicio > .shell {
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  #inicio .hero-stage {
+    padding-block: 0.375rem;
+  }
+
+  #inicio .hero-chip {
+    margin-top: 0.875rem;
+  }
+
+  #inicio .hero-social {
+    margin-top: 0.75rem;
+  }
+
+  #inicio .hero-bar {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  #inicio .hero-bar > div {
+    row-gap: 0.5rem;
+  }
+}
+
+/* Celulares com pouca altura (ex.: 360×640, 375×667): encolhe os respiros verticais
+   para o palco, as redes e a barra de CTAs caberem na primeira tela. */
+@media (max-width: 767px) and (max-height: 700px) {
+  #inicio > .shell {
+    padding-top: 0.75rem;
     padding-bottom: 0.75rem;
   }
 
@@ -251,38 +299,17 @@
     padding-block: 0.5rem;
   }
 
-  #inicio .hero-phrase {
-    margin-top: 0;
+  #inicio .hero-chip {
+    margin-top: 1.125rem;
+  }
+
+  #inicio .hero-social {
+    margin-top: 0.75rem;
   }
 
   #inicio .hero-bar {
     margin-top: 0.75rem;
     padding-top: 0.75rem;
-  }
-}
-
-/* Tablets em paisagem com janela muito baixa (768–1023 × ≤ 640): o nome cede mais altura
-   para a barra de CTAs, que abaixo de xl ocupa três linhas, caber na tela. */
-@media (min-width: 768px) and (max-width: 1023px) and (max-height: 640px) {
-  #hero-nome {
-    font-size: min(15.8vw, 16vh);
-  }
-
-  #inicio > .shell {
-    padding-bottom: 0.5rem;
-  }
-
-  #inicio .hero-stage {
-    padding-block: 0;
-  }
-
-  #inicio .hero-phrase {
-    line-height: 1.5;
-  }
-
-  #inicio .hero-bar {
-    margin-top: 0.5rem;
-    padding-top: 0.5rem;
   }
 
   #inicio .hero-bar > div {

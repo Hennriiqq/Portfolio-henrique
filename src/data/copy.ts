@@ -38,6 +38,9 @@ export type Copy = {
     photoAlt: string;
     photoPending: string;
     scrollCue: string;
+    socialLabel: string;
+    socialLinkPending: string;
+    socialLinksPending: string;
   };
   about: {
     index: string;
@@ -143,6 +146,9 @@ const pt: Copy = {
     photoAlt: "Retrato de Carlos Henrique Leite",
     photoPending: "Foto pendente",
     scrollCue: "Role para explorar",
+    socialLabel: "Redes sociais",
+    socialLinkPending: "Link pendente",
+    socialLinksPending: "Links pendentes",
   },
   about: {
     index: "01",
@@ -272,6 +278,9 @@ const en: Copy = {
     photoAlt: "Portrait of Carlos Henrique Leite",
     photoPending: "Photo pending",
     scrollCue: "Scroll to explore",
+    socialLabel: "Social profiles",
+    socialLinkPending: "Link pending",
+    socialLinksPending: "Links pending",
   },
   about: {
     index: "01",

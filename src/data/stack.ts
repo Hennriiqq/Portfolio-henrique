@@ -1,12 +1,21 @@
 /**
- * PROVISÓRIO — pergunta 12: o Carlos pediu "só os nomes", mas ainda não enviou a lista.
- * Enquanto isso, ficam APENAS tecnologias que ele mesmo citou no briefing
- * (projetos e stack deste portfólio). Nada foi deduzido.
- * Quando a lista real chegar, substituir o array e mudar `stackDraft` para false.
+ * Stack definitiva do Carlos (somente nomes, como ele pediu na pergunta 12):
+ * as tecnologias dos projetos e deste portfólio + Next.js, Nest.js e Bootstrap,
+ * que ele confirmou como as últimas da lista.
+ * `stackDraft = false` remove o selo "Lista provisória — confirmar" da seção.
  */
-export const stackDraft = true;
+export const stackDraft = false;
 
-export type StackIconId = "react" | "typescript" | "javascript" | "vite" | "tailwindcss" | "vercel";
+export type StackIconId =
+  | "react"
+  | "typescript"
+  | "javascript"
+  | "vite"
+  | "tailwindcss"
+  | "vercel"
+  | "nextjs"
+  | "nestjs"
+  | "bootstrap";
 
 export type StackItem = {
   name: string;
@@ -20,4 +29,7 @@ export const stack: StackItem[] = [
   { name: "Vite", icon: "vite" },
   { name: "Tailwind CSS", icon: "tailwindcss" },
   { name: "Vercel", icon: "vercel" },
+  { name: "Next.js", icon: "nextjs" },
+  { name: "Nest.js", icon: "nestjs" },
+  { name: "Bootstrap", icon: "bootstrap" },
 ];

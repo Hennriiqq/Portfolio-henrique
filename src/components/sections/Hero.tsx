@@ -3,13 +3,11 @@ import { useRef, type MouseEvent as ReactMouseEvent, type PointerEvent } from "r
 import { buttonClasses } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { PendingBadge } from "@/components/ui/PendingBadge";
-import { ArrowDown, ArrowDownRight, ArrowUpRight } from "@/components/ui/icons";
-import { copyDrafts } from "@/data/copy";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { profile } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
-import { renderMarkup } from "@/lib/markup";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -19,10 +17,10 @@ const STAGE_CELL = { gridArea: "stage" } as const;
 
 /**
  * Hero na composição "nome atrás do retrato":
- * - o nome completo em três linhas gigantes (Archivo Black, roxo de acento) forma o fundo;
+ * - o nome em duas linhas gigantes (Archivo Black, roxo de acento) forma o fundo;
  * - o retrato fica centralizado na frente (enquanto a foto não chega, um espaço reservado marcado);
- * - chip de cargo logo abaixo, frase curta e CTAs (Contato e Projetos nas pontas, Currículo ao lado de Contato);
- * - seta de scroll centralizada no rodapé.
+ * - chip de cargo logo abaixo do retrato, seguido dos botões de ícone LinkedIn e GitHub;
+ * - barra inferior com Contato, Currículo, Projetos e a seta de scroll.
  * Parallax sutil no ponteiro (nome e foto em sentidos opostos, ≤ 14 px, com mola) e revelação após o preloader.
  */
 export function Hero({ ready }: { ready: boolean }) {
@@ -74,6 +72,13 @@ export function Hero({ ready }: { ready: boolean }) {
 
   const lastIndex = profile.nameLines.length - 1;
 
+  // Redes do hero: botões circulares só com o ícone; viram links externos quando profile.linkedin/github existem.
+  const socialLinks = [
+    { key: "linkedin", label: t.contact.channels.linkedin, href: profile.linkedin, Icon: LinkedInIcon },
+    { key: "github", label: t.contact.channels.github, href: profile.github, Icon: GitHubIcon },
+  ] as const;
+  const pendingSocial = socialLinks.filter((link) => !link.href).length;
+
   return (
     <section
       id="inicio"
@@ -86,57 +91,49 @@ export function Hero({ ready }: { ready: boolean }) {
     >
       <div className="shell flex flex-1 flex-col pt-5 pb-5 sm:pt-6 md:pb-4">
         {/* Metadados do topo */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <motion.p {...fadeMotion(0.1)} className="eyebrow text-muted">
-            {t.hero.portfolioLabel}
-          </motion.p>
-          <motion.p {...fadeMotion(0.16)} className="flex items-center gap-2.5 text-[0.8125rem] leading-none text-muted">
-            <span className="relative flex size-2" aria-hidden="true">
-              <span className="absolute inline-flex size-full animate-[chl-pulse_2.6s_ease-in-out_infinite] rounded-full bg-accent opacity-60" />
-              <span className="relative inline-flex size-2 rounded-full bg-accent" />
-            </span>
-            {t.hero.availability}
-          </motion.p>
-        </div>
+        <motion.p {...fadeMotion(0.1)} className="eyebrow text-muted">
+          {t.hero.portfolioLabel}
+        </motion.p>
 
-        {/* Palco: nome gigante atrás + retrato e cargo na frente */}
+        {/* Palco: nome gigante atrás + retrato na frente; cargo e redes logo abaixo do palco. */}
         <div className="hero-stage flex flex-1 items-center justify-center py-3 sm:py-4">
-          <div className="grid w-full place-items-center" style={STAGE_AREA}>
-            {/* Nome em três linhas: ocupa a largura do shell; em telas baixas, a altura limita o tamanho.
-                "HENRIQUE" (a linha mais larga) mede 5,72em com o tracking -0,028em em Archivo Black:
-                15,8vw cabe no shell em md+; 23,5vh mantém as 3 linhas (≈ 2,46em) dentro da tela. */}
-            <motion.h1
-              id="hero-nome"
-              aria-label={profile.name}
-              style={reduced ? STAGE_CELL : { ...STAGE_CELL, x: nameX, y: nameY }}
-              className="relative z-0 text-center font-display text-[min(15.4vw,22vh)] leading-[0.82] tracking-[-0.028em] text-name uppercase md:text-[min(15.8vw,23.5vh)]"
-            >
-              {profile.nameLines.map((line, index) => (
-                <span key={line} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
-                  <motion.span
-                    {...lineMotion(index)}
-                    className={index === lastIndex ? "block italic will-change-transform" : "block will-change-transform"}
-                  >
-                    {line}
-                    {index === lastIndex ? <span className="text-accent not-italic">.</span> : null}
-                  </motion.span>
-                </span>
-              ))}
-            </motion.h1>
-
-            {/* Coluna central: retrato + chip de cargo. A largura acompanha a altura do nome (≈ 1,33 × fs)
-                e nunca passa de 32vh; no mobile o retrato é proporcionalmente maior para caber o cargo. */}
-            <motion.div
-              style={reduced ? STAGE_CELL : { ...STAGE_CELL, x: photoX, y: photoY }}
-              className="relative z-10 flex flex-col items-center"
-            >
-              <motion.figure
-                initial={reduced ? false : { opacity: 0, y: 26, scale: 0.96 }}
-                animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 26, scale: 0.96 }}
-                transition={reduced ? { duration: 0 } : { duration: 1, ease: EASE, delay: 0.22 }}
-                className="relative m-0 w-[min(calc(13vw_+_5.6rem),32vh)]"
+          <div className="flex w-full flex-col items-center">
+            {/* Palco em célula única de grid: o nome e o retrato dividem a mesma área e ficam
+                centralizados um sobre o outro; a altura é a do maior dos dois. */}
+            <div className="grid w-full grid-cols-1 place-items-center" style={STAGE_AREA}>
+              {/* Nome em duas linhas: ocupa ~95vw (como na referência); em telas baixas, a altura limita.
+                  "HENRIQUE." (a linha mais larga) mede 6,02em com o tracking -0,028em em Archivo Black:
+                  15,8vw ⇒ ≈ 95vw de largura; 30vh mantém as 2 linhas (≈ 1,64em) dentro da janela. */}
+              <motion.h1
+                id="hero-nome"
+                aria-label={profile.name}
+                style={reduced ? STAGE_CELL : { ...STAGE_CELL, x: nameX, y: nameY }}
+                className="relative z-0 w-max text-center font-display text-[min(15.4vw,30vh)] leading-[0.82] tracking-[-0.028em] text-name uppercase md:text-[min(15.8vw,30vh)]"
               >
-                <div className="relative aspect-[5/6] w-full overflow-hidden rounded-[1.6rem] border border-ink/10 bg-surface shadow-[0_34px_60px_-34px_rgba(12,11,10,0.6)] sm:rounded-[2rem]">
+                {profile.nameLines.map((line, index) => (
+                  <span key={line} className="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+                    <motion.span
+                      {...lineMotion(index)}
+                      className={index === lastIndex ? "block italic will-change-transform" : "block will-change-transform"}
+                    >
+                      {line}
+                      {index === lastIndex ? <span className="text-accent not-italic">.</span> : null}
+                    </motion.span>
+                  </span>
+                ))}
+              </motion.h1>
+
+              {/* Retrato: mesma célula do nome. Largura em vw + teto em vh para caber em telas baixas. */}
+              <motion.figure
+                style={reduced ? STAGE_CELL : { ...STAGE_CELL, x: photoX, y: photoY }}
+                className="relative z-10 w-[min(calc(16vw_+_5.5rem),36vh)]"
+              >
+                <motion.div
+                  initial={reduced ? false : { opacity: 0, y: 26, scale: 0.96 }}
+                  animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 26, scale: 0.96 }}
+                  transition={reduced ? { duration: 0 } : { duration: 1, ease: EASE, delay: 0.22 }}
+                  className="relative aspect-[5/6] w-full overflow-hidden rounded-[1.6rem] border border-ink/10 bg-surface shadow-[0_34px_60px_-34px_rgba(12,11,10,0.6)] sm:rounded-[2rem]"
+                >
                   {profile.photoUrl ? (
                     <img
                       src={profile.photoUrl}
@@ -161,22 +158,67 @@ export function Hero({ ready }: { ready: boolean }) {
                       </PendingBadge>
                     </div>
                   )}
-                </div>
+                </motion.div>
               </motion.figure>
+            </div>
 
-              {/* Chip de cargo: barra escura com traço de acento, como o selo de função da referência. */}
-              <motion.p
-                {...fadeMotion(0.44)}
-                className="relative z-10 mt-3.5 inline-flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[0.625rem] leading-none font-semibold tracking-[0.13em] whitespace-nowrap text-paper uppercase shadow-[0_16px_30px_-20px_rgba(12,11,10,0.7)] sm:mt-4 sm:gap-2.5 sm:px-5 sm:py-3 sm:text-[0.6875rem] sm:tracking-[0.17em]"
+            {/* Chip de cargo: barra escura com traço de acento, como o selo de função da referência. */}
+            <motion.p
+              {...fadeMotion(0.44)}
+              className="hero-chip relative z-10 mt-6 inline-flex max-w-full shrink-0 items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-center text-[0.5625rem] leading-none font-semibold tracking-[0.09em] whitespace-nowrap text-paper uppercase shadow-[0_16px_30px_-20px_rgba(12,11,10,0.7)] sm:mt-8 sm:gap-2.5 sm:px-5 sm:py-3 sm:text-[0.6875rem] sm:tracking-[0.17em] lg:mt-10"
+            >
+              <span aria-hidden="true" className="h-[3px] w-3 shrink-0 rounded-full bg-accent sm:w-4" />
+              {t.hero.role}
+            </motion.p>
+
+            {/* Redes sociais: botões circulares só com ícone (LinkedIn, GitHub) logo abaixo do cargo. */}
+            <motion.div
+              {...fadeMotion(0.52)}
+              className="hero-social relative z-20 mt-5 flex flex-col items-center gap-3 sm:mt-6"
+            >
+              <ul
+                aria-label={t.hero.socialLabel}
+                className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 sm:gap-x-3"
               >
-                <span aria-hidden="true" className="h-[3px] w-3.5 rounded-full bg-accent sm:w-4" />
-                {t.hero.role}
-              </motion.p>
+                {socialLinks.map((social) => (
+                  <li key={social.key}>
+                    <Magnetic className="inline-block">
+                      {social.href ? (
+                        <a
+                          href={social.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${social.label} (${t.a11y.external})`}
+                          title={social.label}
+                          className={buttonClasses("icon")}
+                        >
+                          <social.Icon className="text-[1.2rem] transition-transform duration-300 group-hover/btn:-translate-y-0.5" />
+                        </a>
+                      ) : (
+                        // Link ainda não enviado: botão desabilitado + selo de pendência abaixo da dupla.
+                        <button
+                          type="button"
+                          disabled
+                          aria-label={`${social.label} — ${pendingSocial === 1 ? t.hero.socialLinkPending : t.hero.socialLinksPending}`}
+                          aria-describedby={pendingSocial > 0 ? "hero-social-pending" : undefined}
+                          title={social.label}
+                          className={buttonClasses("icon")}
+                        >
+                          <social.Icon className="text-[1.2rem]" />
+                        </button>
+                      )}
+                    </Magnetic>
+                  </li>
+                ))}
+              </ul>
+              {pendingSocial > 0 ? (
+                <PendingBadge id="hero-social-pending">
+                  {pendingSocial === 1 ? t.hero.socialLinkPending : t.hero.socialLinksPending}
+                </PendingBadge>
+              ) : null}
             </motion.div>
           </div>
         </div>
-
-      
 
         {/* Rodapé do hero: Contato na ponta esquerda, Projetos na direita, Currículo ao lado de Contato
             e seta de scroll centralizada. Abaixo de xl, os CTAs ficam centralizados em linhas. */}
@@ -192,7 +234,12 @@ export function Hero({ ready }: { ready: boolean }) {
 
               {profile.cvUrl ? (
                 <Magnetic className="order-3 inline-block xl:order-2">
-                  <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer" className={buttonClasses("outline")}>
+                  <a
+                    href={profile.cvUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonClasses("outline")}
+                  >
                     {t.hero.cvCta}
                     <ArrowUpRight className="text-[1.1rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                   </a>

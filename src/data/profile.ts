@@ -8,21 +8,22 @@
 export const profile = {
   name: "Carlos Henrique Leite",
   /** Linhas do nome no hero (tipografia). */
-  nameLines: ["Carlos", "Henrique", ] as const,
+  nameLines: ["Carlos", "Henrique"] as const,
   age: 20,
   city: "Fortaleza, CE",
 
-  // Pergunta 15 ("todos podem ser públicos" = sim), mas os valores ainda não chegaram.
-  email: null as string | null,
-  github: null as string | null,
-  linkedin: null as string | null,
+  // Pergunta 15 ("todos podem ser públicos" = sim).
+  email: 'leitecarlos53@gmail.com' as string | null,
+  github: "https://github.com/Hennriiqq" as string | null,
+  linkedin: "https://www.linkedin.com/in/carlos-henrique-leite-b5216236a" as string | null,
 
-  // Pergunta 7: "o currículo eu mando pro último".
-  cvUrl: null as string | null,
+  // Currículo: o arquivo fica em `public/` e é servido na raiz (`/Curriculo.CH.png`).
+  // Para usar PDF, salve `public/Curriculo.CH.pdf` e troque o valor para "/Curriculo.CH.pdf".
+  cvUrl: "/Curriculo.CH.pdf" as string | null,
 
   // Foto do hero ainda não enviada: coloque o arquivo em `public/` (ex.: public/foto.jpg)
   // e preencha com "/foto.jpg". Enquanto for null, o hero mostra um espaço reservado marcado.
-  photoUrl: null as string | null,
+  photoUrl: `/portfolio-img.jpeg` as string | null,
 
   // Pergunta 16: Web3Forms via .env (VITE_WEB3FORMS_KEY). Sem chave = configuração pendente.
   web3formsKey: (import.meta.env.VITE_WEB3FORMS_KEY ?? "").trim() || null,
