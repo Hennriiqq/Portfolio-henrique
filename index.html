@@ -24,6 +24,16 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+    <!-- Retrato do hero (LCP): começa a baixar antes do React montar. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/portfolio-img-540.webp 540w, /portfolio-img-720.webp 720w, /portfolio-img-1080.webp 1080w"
+      imagesizes="(min-width: 1024px) 320px, (min-width: 640px) 230px, 150px"
+      fetchpriority="high"
+    />
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Carlos Henrique Leite" />

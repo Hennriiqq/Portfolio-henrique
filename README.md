@@ -87,7 +87,11 @@ Copie `.env.example` para `.env` (o arquivo `.env` está no `.gitignore`). Nada 
 .
 ├─ docs/                      # capturas usadas neste README
 ├─ public/
-│  ├─ projects/               # prints dos projetos (WebP 3:2 — hoje placeholders "PRINT PENDENTE")
+│  ├─ projects/               # prints dos projetos (WebP, largura 1280 px)
+│  ├─ portfolio-img-540.webp  # retrato do hero em 5:6 (WebP 540/720/1080 px de largura)
+│  ├─ portfolio-img-720.webp
+│  ├─ portfolio-img-1080.webp
+│  ├─ portfolio-img.jpeg      # retrato original (fonte)
 │  ├─ favicon.ico             # favicon multi-tamanho (16/32/48 px, fundo transparente)
 │  ├─ favicon-16x16.png       # PNGs com fundo transparente (16, 32, 48 e 96 px)
 │  ├─ favicon-32x32.png
@@ -125,14 +129,15 @@ Todo o conteúdo textual e os dados pessoais ficam em `src/data/` — os compone
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `src/data/profile.ts` | Nome, linhas do nome gigante do hero (`nameLines`), idade, cidade, **foto do retrato no hero** (`photoUrl`), **e-mail**, **GitHub**, **LinkedIn**, **URL do currículo (PDF)** e a chave do Web3Forms (lida de `VITE_WEB3FORMS_KEY`). Campos `null` = pendente. |
+| `src/data/profile.ts` | Nome, linhas do nome gigante do hero (`nameLines`), idade, cidade, **foto do retrato no hero** (`photoUrl` + `photoSrcSet`), **e-mail**, **GitHub**, **LinkedIn**, **URL do currículo (PDF)** e a chave do Web3Forms (lida de `VITE_WEB3FORMS_KEY`). Campos `null` = pendente. |
 | `src/data/projects.ts` | Os 4 projetos (título, legenda = stack principal, imagem, **link**). Flags `projectDrafts.images` e `projectDrafts.links` controlam os selos de pendência. |
 | `src/data/stack.ts` | Tecnologias da seção Stack (nome + id do ícone, na ordem em que aparecem) e a flag `stackDraft` (hoje `false`: lista definitiva com React, TypeScript, JavaScript, Vite, Tailwind CSS, Vercel, Next.js, Nest.js e Bootstrap). A seção renderiza duas faixas com ícones circulares correndo em sentidos opostos, que pausam no hover e viram grade estática com `prefers-reduced-motion`; a lista acessível fica em `sr-only`. Para incluir uma tecnologia nova, adicione o logo em `src/components/ui/stack-icons.tsx` (e o id em `StackIconId` e em `stackIconSizing`). |
 | `src/data/education.ts` | Formação (UNINASSAU, ADS, 4º período) e o array `experiences` (hoje vazio; se receber itens reais, eles aparecem automaticamente). |
 | `src/data/copy.ts` | **Todo** o texto da interface em pt-BR e inglês: navegação, hero, sobre, projetos, stack, formação, contato, formulário (incluindo mensagens de erro), rodapé e metadados. Também a flag `copyDrafts` (selos “Rascunho — revisar”). |
 | `src/data/site.ts` | URL do site, chaves de `localStorage`, ids e ordem das seções. |
 | `index.html` | Título, descrição, Open Graph/Twitter padrão (pt-BR) e script que evita flash de tema/idioma. |
-| `public/projects/*.webp` | Prints dos projetos (1480×1000, 3:2). |
+| `public/projects/*.webp` | Prints dos projetos em WebP real (largura 1280 px, ~14–86 KB cada). |
+| `public/portfolio-img-{540,720,1080}.webp` | Retrato do hero em 5:6 nas larguras 540, 720 e 1080 px; `portfolio-img.jpeg` é o original. O preload em `index.html` usa o mesmo `imagesrcset`/`imagesizes` do Hero. |
 | `public/og-image.png` | Imagem de compartilhamento 1200×630. |
 | `public/favicon.ico`, `public/favicon-{16x16,32x32,48x48,96x96}.png`, `public/icon-{192,512}.png` | Favicons com fundo transparente, gerados a partir de `public/favicon-chl.jpeg` (logo `chl.` roxo). |
 | `public/apple-touch-icon.png` | Ícone 180×180 para iOS, com fundo preto opaco. |
@@ -140,7 +145,7 @@ Todo o conteúdo textual e os dados pessoais ficam em `src/data/` — os compone
 
 **Como os placeholders se resolvem sozinhos:**
 
-- `profile.photoUrl` preenchido → o espaço reservado do retrato no hero (trama diagonal, monograma `chl.` e selo “Foto pendente”) vira a foto real. Coloque o arquivo em `public/` (ex.: `public/foto.jpg`) e use `"/foto.jpg"`. **Formato ideal:** retrato vertical 5:6 (ex.: 900×1080 ou 1080×1296), rosto na metade superior/central — o card aplica `object-cover` e cantos arredondados.
+- `profile.photoUrl` / `profile.photoSrcSet` preenchidos → o espaço reservado do retrato no hero (trama diagonal, monograma `chl.` e selo “Foto pendente”) vira a foto real. **Formato ideal:** retrato vertical 5:6 (ex.: 1080×1296), rosto na metade superior/central — o card aplica `object-cover` e cantos arredondados. Para trocar a foto: gere as variações WebP (540/720/1080 px de largura), atualize `photoUrl`/`photoSrcSet` em `src/data/profile.ts` e o `<link rel="preload">` em `index.html` (mesmo `imagesrcset`/`imagesizes` para não baixar duas vezes).
 - `profile.email` preenchido → a linha de e-mail vira link `mailto:` com botão **Copiar** (com estados “Copiado”/“Falha ao copiar”).
 - `profile.github` / `profile.linkedin` preenchidos → viram links externos na seção Contato com um **ícone de canal** no lugar do nome (o domínio segue como texto do link) e o ícone de e-mail entra junto; ativam também os botões de ícone **LinkedIn** e **GitHub** do hero e os ícones de redes da seção Sobre. Se voltarem a `null`, os botões do hero ficam desabilitados com o selo “Link pendente”/“Links pendentes” e o ícone some do Sobre.
 - `profile.cvUrl` preenchido → o botão **Currículo** no hero passa a abrir o arquivo em nova aba (hoje aponta para `/Curriculo.CH.png`; para PDF, salve `public/Curriculo.CH.pdf` e troque o valor para `/Curriculo.CH.pdf`). O arquivo fica em `public/`, mas o caminho **não** leva `/public` — o Vite serve `public/` na raiz do site.
@@ -159,12 +164,12 @@ Tudo abaixo está pendente de envio/aprovação do Carlos e está **sinalizado n
 - [x] **GitHub** e **LinkedIn** → `profile.github` (`https://github.com/Hennriiqq`) e `profile.linkedin` (`https://www.linkedin.com/in/carlos-henrique-leite-b5216236a`) — ativos no hero e na seção Contato.
 - [ ] **Currículo em PDF** → o botão já abre `public/Curriculo.CH.png`; para virar PDF, salve `public/Curriculo.CH.pdf` e troque `profile.cvUrl` para `/Curriculo.CH.pdf`.
 - [ ] **Links dos 4 projetos** → `href` em `src/data/projects.ts` (e `projectDrafts.links = false`).
-- [ ] **Prints reais dos 4 projetos** (WebP 3:2) → substituir `public/projects/{dashboard,chronos,radar-clima,lista-tarefas}.webp` (e `projectDrafts.images = false`).
+- [ ] **Prints dos 4 projetos** → as imagens reais já estão em `public/projects/*.webp` (WebP, largura 1280 px); falta só mudar `projectDrafts.images = false` em `src/data/projects.ts` para remover o selo `[PRINT PENDENTE]`.
 - [x] **Lista completa da stack** (somente nomes) → `src/data/stack.ts` com React, TypeScript, JavaScript, Vite, Tailwind CSS, Vercel, Next.js, Nest.js e Bootstrap (`stackDraft = false`, sem selo de rascunho).
 - [ ] **Chave do Web3Forms** → `VITE_WEB3FORMS_KEY` no `.env` (e nas variáveis da Vercel).
 - [ ] **Aprovação dos textos redigidos** (frase do hero e texto do Sobre, marcados como “Rascunho — revisar”) → revisar `src/data/copy.ts` e mudar `copyDrafts` para `false`.
 - [ ] **Revisão da tradução em inglês** → `en` em `src/data/copy.ts` (tradução feita por mim, pergunta 19).
-- [ ] **Foto para o hero** → retrato vertical 5:6 (ex.: 900×1080) em `public/` e `profile.photoUrl` em `src/data/profile.ts`. Enquanto não chega, o hero mostra o espaço reservado “Foto pendente” (o nome gigante atrás já está pronto para receber a foto).
+- [x] **Foto para o hero** → retrato 5:6 em WebP responsivo (`public/portfolio-img-{540,720,1080}.webp`, `profile.photoUrl`/`photoSrcSet`), com preload no `index.html`.
 - [ ] **Domínio / URL pública** → `VITE_SITE_URL` no build de produção.
 - [ ] **Experiências profissionais** (opcional; o briefing autorizou mas nenhuma foi enviada) → `experiences` em `src/data/education.ts`.
 
@@ -209,7 +214,7 @@ Para ativar: crie uma access key em [web3forms.com](https://web3forms.com) usand
 - **Sem layout shift na seção Projetos:** o palco tem altura fixa de `100svh` desde o primeiro render. Enquanto o chunk do carrossel carrega, aparece um espaço reservado da mesma altura com o título, as dicas e o texto “Carregando projetos…” (`role="status"`); quando o canvas entra, nada acima ou abaixo muda de lugar — âncoras longas como **Contato** no hero continuam caindo exatamente no topo da seção de contato.
 - **`prefers-reduced-motion`:** desliga o preloader, o Lenis, o carrossel WebGL, o cursor customizado, o parallax, os botões magnéticos e as animações CSS decorativas; o texto do Sobre aparece inteiro (sem revelação por scroll).
 - **Contraste:** paleta conferida para WCAG AA nos textos de leitura (`ink` sobre `paper` ≈ 15,4:1; `muted` sobre `paper` ≈ 4,7:1 no claro e ≈ 6,9:1 no escuro; `accent` sobre `paper` ≈ 7:1 no escuro). Exceções conhecidas no **tema claro**, ainda a ajustar: textos pequenos em `text-accent` (selo de rascunho e `PendingBadge` no tom de acento) ficam em ≈ 2,4:1 sobre `paper`, e o itálico de acento dentro das frases segue o mesmo tom. O nome gigante do hero usa o token `--name` (roxo aprofundado ≈ 3,4:1 sobre `paper`, adequado a texto grande) e as pílulas de acento usam texto escuro fixo `#141312` (≈ 7:1).
-- **Desempenho:** fontes auto-hospedadas com `unicode-range` (o navegador baixa só os subsets usados), imagens WebP, carrossel WebGL em chunk separado (`import()` acionado quando a seção chega perto da viewport) e loop do canvas pausado fora da tela.
+- **Desempenho:** fontes auto-hospedadas com `unicode-range` (o navegador baixa só os subsets usados); retrato do hero em WebP responsivo (540/720/1080 px) com `srcset`, `sizes` e `<link rel="preload">` para o LCP; prints dos projetos em WebP real (largura 1280 px, carregados sob demanda) e com `loading="lazy"` na grade de fallback; carrossel WebGL em chunk separado (`import()` acionado quando a seção chega perto da viewport) com loop do canvas pausado fora da tela; faixas da seção Stack (72 tiles + SVGs) montadas só perto da dobra, reservando a altura para não haver layout shift; preloader encurtado (~1,2 s).
 - **Toque:** arrastar com um dedo gira a fita; o scroll vertical da página continua funcionando (`touch-pan-y`). No carrossel, a roda vertical **nunca** é capturada — só gestos horizontais (trackpad ou `Shift` + roda) e arrasto giram a fita.
 
 ---
@@ -252,5 +257,5 @@ O projeto é uma SPA estática (Vite) — não precisa de rewrites nem de servid
 - **ArcGallery** — componente original publicado pela [React Hive](https://reacthive.dev) (arquivo `arc-gallery.tsx`), adaptado para este portfólio conforme descrito acima.
 - **Fonte** — [Archivo Black](https://fonts.google.com/specimen/Archivo+Black), distribuída via [Fontsource](https://fontsource.org) sob a SIL Open Font License.
 - **Ícones** — SVGs inline próprios (`src/components/ui/icons.tsx`).
-- **Imagens de projetos e `og-image.png`** — placeholders provisórios gerados para este projeto; os prints reais serão enviados pelo Carlos.
+- **Prints dos projetos** — capturas reais dos projetos do Carlos, otimizadas em WebP (largura 1280 px); `og-image.png` segue pendente de criação.
 - **Conteúdo e código** — projeto pessoal de Carlos Henrique Leite. Licença ainda não definida.

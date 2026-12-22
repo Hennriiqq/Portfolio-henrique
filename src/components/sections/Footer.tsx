@@ -19,9 +19,9 @@ export function Footer() {
               type="button"
               onClick={() => scrollToId("inicio")}
               aria-label={`${t.a11y.backToTop} — ${t.nav.home}`}
-              className="font-display text-[2rem] leading-none tracking-[-0.02em] text-ink italic"
+              className="inline-flex items-center"
             >
-              {<img src="/public/favicon-chl.jpeg" alt="" width="64" height="64" />}
+              <img src="/icon-192.png" alt="" width={192} height={192} className="size-14" />
             </button>
             <p className="mt-3 text-sm text-muted">
               © {year} {profile.name}. {t.footer.rights}

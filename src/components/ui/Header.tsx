@@ -122,9 +122,9 @@ export function Header() {
           href="#inicio"
           onClick={handleNav("inicio")}
           aria-label={`${t.nav.home} — ${profile.name}`}
-          className="font-display text-[1.7rem] leading-none tracking-[-0.02em] italic"
+          className="inline-flex shrink-0 items-center"
         >
-          chl<span className="text-accent">.</span>
+          <img src="/icon-192.png" alt="" width={192} height={192} className="size-11" />
         </a>
 
         <nav aria-label={t.a11y.menu} className="hidden lg:block">

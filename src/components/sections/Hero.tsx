@@ -137,10 +137,13 @@ export function Hero({ ready }: { ready: boolean }) {
                   {profile.photoUrl ? (
                     <img
                       src={profile.photoUrl}
+                      srcSet={profile.photoSrcSet ?? undefined}
+                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 230px, 150px"
                       alt={t.hero.photoAlt}
-                      width={720}
-                      height={864}
+                      width={1080}
+                      height={1296}
                       loading="eager"
+                      fetchPriority="high"
                       decoding="async"
                       className="size-full object-cover"
                     />

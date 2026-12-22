@@ -17,7 +17,7 @@ export function ProjectGrid({ t }: { t: Copy }) {
       </p>
 
       <ul className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 sm:gap-y-16">
-        {projects.map((project, index) => {
+        {projects.map((project) => {
           const image = (
             <div className="relative overflow-hidden rounded-[14px] bg-surface">
               <img
@@ -29,7 +29,7 @@ export function ProjectGrid({ t }: { t: Copy }) {
                 }
                 width={1480}
                 height={1000}
-                loading={index < 2 ? "eager" : "lazy"}
+                loading="lazy"
                 decoding="async"
                 className="aspect-[1.48/1] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
               />

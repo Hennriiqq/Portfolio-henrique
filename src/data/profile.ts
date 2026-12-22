@@ -21,9 +21,12 @@ export const profile = {
   // Para usar PDF, salve `public/Curriculo.CH.pdf` e troque o valor para "/Curriculo.CH.pdf".
   cvUrl: "/Curriculo.CH.pdf" as string | null,
 
-  // Foto do hero ainda não enviada: coloque o arquivo em `public/` (ex.: public/foto.jpg)
-  // e preencha com "/foto.jpg". Enquanto for null, o hero mostra um espaço reservado marcado.
-  photoUrl: `/portfolio-img.jpeg` as string | null,
+  // Foto do hero (retrato 5:6, WebP otimizado em 540/720/1080 px de largura).
+  // O original `public/portfolio-img.jpeg` fica como fonte; para trocar a foto,
+  // gere as variações WebP e atualize `photoUrl` e `photoSrcSet` (e o preload no index.html).
+  photoUrl: `/portfolio-img-1080.webp` as string | null,
+  photoSrcSet:
+    `/portfolio-img-540.webp 540w, /portfolio-img-720.webp 720w, /portfolio-img-1080.webp 1080w` as string | null,
 
   // Pergunta 16: Web3Forms via .env (VITE_WEB3FORMS_KEY). Sem chave = configuração pendente.
   web3formsKey: (import.meta.env.VITE_WEB3FORMS_KEY ?? "").trim() || null,

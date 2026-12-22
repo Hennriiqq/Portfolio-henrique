@@ -2,10 +2,10 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useT } from "@/hooks/useLocale";
 
-/** Duração total: ~0,88 s de contagem + 0,62 s de cortina subindo ≈ 1,5 s. */
-const COUNT_MS = 820;
-const HOLD_MS = 880;
-const EXIT_MS = 620;
+/** Duração total: ~0,64 s de contagem + 0,52 s de cortina subindo ≈ 1,2 s. */
+const COUNT_MS = 640;
+const HOLD_MS = 680;
+const EXIT_MS = 520;
 
 /**
  * Preloader curto: monograma + contador + linha de progresso; a cortina sobe e revela o hero.

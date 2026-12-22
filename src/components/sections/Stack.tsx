@@ -4,6 +4,7 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { stackIconSizing, stackIcons } from "@/components/ui/stack-icons";
 import { stack, stackDraft, type StackItem } from "@/data/stack";
 import { useLocale } from "@/hooks/useLocale";
+import { useInViewOnce } from "@/hooks/useInViewOnce";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { renderMarkup } from "@/lib/markup";
 
@@ -72,6 +73,9 @@ function MarqueeRow({
 export function Stack() {
   const { t } = useLocale();
   const reducedMotion = usePrefersReducedMotion();
+  // As duas faixas (72 tiles + SVGs) só são montadas perto da dobra: alivia o render inicial
+  // e evita duas animações infinitas rodando fora da tela. O contêiner reserva a altura final.
+  const [marqueeRef, marqueeNear] = useInViewOnce<HTMLDivElement>("600px 0px");
 
   return (
     <section
@@ -113,15 +117,20 @@ export function Stack() {
             </ul>
           ) : (
             <div
+              ref={marqueeRef}
               aria-hidden="true"
-              className="stack-marquee relative border-y border-line py-8 sm:py-10"
+              className="stack-marquee relative min-h-[278.5px] border-y border-line py-8 sm:min-h-[318.5px] sm:py-10"
             >
-              <MarqueeRow items={rows[0]} direction="left" duration={DURATION} />
-              <div className="mt-7 sm:mt-9">
-                <MarqueeRow items={rows[1]} direction="right" duration={Math.round(DURATION * 1.12)} />
-              </div>
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-[clamp(2.5rem,7vw,6rem)] bg-gradient-to-r from-paper to-transparent" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-[clamp(2.5rem,7vw,6rem)] bg-gradient-to-l from-paper to-transparent" />
+              {marqueeNear ? (
+                <>
+                  <MarqueeRow items={rows[0]} direction="left" duration={DURATION} />
+                  <div className="mt-7 sm:mt-9">
+                    <MarqueeRow items={rows[1]} direction="right" duration={Math.round(DURATION * 1.12)} />
+                  </div>
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-[clamp(2.5rem,7vw,6rem)] bg-gradient-to-r from-paper to-transparent" />
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-[clamp(2.5rem,7vw,6rem)] bg-gradient-to-l from-paper to-transparent" />
+                </>
+              ) : null}
             </div>
           )}
 
