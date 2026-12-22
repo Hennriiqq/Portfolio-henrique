@@ -21,7 +21,7 @@ export function Footer() {
               aria-label={`${t.a11y.backToTop} — ${t.nav.home}`}
               className="font-display text-[2rem] leading-none tracking-[-0.02em] text-ink italic"
             >
-              chl<span className="text-accent">.</span>
+              {<img src="/public/favicon-chl.jpeg" alt="" width="64" height="64" />}
             </button>
             <p className="mt-3 text-sm text-muted">
               © {year} {profile.name}. {t.footer.rights}

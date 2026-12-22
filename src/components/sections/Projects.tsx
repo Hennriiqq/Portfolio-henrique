@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from "react";
 import { ProjectGrid } from "@/components/ui/ProjectGrid";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import type { Copy } from "@/data/copy";
-import { arcItems, projectDrafts } from "@/data/projects";
+import { arcItems } from "@/data/projects";
 import { useInViewOnce } from "@/hooks/useInViewOnce";
 import { useLocale } from "@/hooks/useLocale";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";

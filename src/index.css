@@ -24,7 +24,7 @@
   --muted: #a39d93;
   --line: #2e2c27;
   --accent: #b765e7;
-  --accent-ink: #141312;
+  --accent-ink: #e0cdba;
   /* No escuro o acento claro já contrasta ~7:1 com o paper. */
   --name: var(--accent);
   color-scheme: dark;

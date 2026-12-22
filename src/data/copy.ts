@@ -156,7 +156,7 @@ const pt: Copy = {
     heading: "Sobre *mim*.",
     // Rascunho (pergunta 5/6): só fatos confirmados. Revisar com o Carlos.
     statement:
-      "Tenho 20 anos, moro em Fortaleza e curso o 4º período de *Análise e Desenvolvimento de Sistemas* na UNINASSAU. Estou me especializando em *FullStack* e construindo projetos para prática. Busco minha primeira oportunidade como desenvolvedor júnior ou estagiário, para aprender com um time e contribuir com projetos reais.",
+      "Tenho 20 anos, moro em Fortaleza e curso o 4º período de *Análise e Desenvolvimento de Sistemas* na UNINASSAU. Estou me especializando em *FullStack* e construindo projetos na prática. Busco minha primeira oportunidade como desenvolvedor júnior ou estagiário, para aprender com um time e contribuir com projetos reais.",
     meta: [
       { label: "Localização", value: "Fortaleza, CE — Brasil" },
       { label: "Idade", value: "20 anos" },
@@ -287,7 +287,7 @@ const en: Copy = {
     label: "About",
     heading: "About *me*.",
     statement:
-      "I'm 20 years old, based in Fortaleza, Brazil, and currently in the 4th semester of *Analysis and Systems Development* at UNINASSAU. I'm specializing in *FullStack* development and building projects with React, TypeScript and JavaScript. I'm looking for my first opportunity as a junior developer or intern, to learn from a team and contribute to real projects.",
+      "I'm 20 years old, based in Fortaleza, Brazil, and currently in the 4th semester of *Analysis and Systems Development* at UNINASSAU. I'm specializing in *FullStack* and building projects in practice. I'm looking for my first opportunity as a junior developer or intern, to learn from a team and contribute to real projects.",
     meta: [
       { label: "Location", value: "Fortaleza, CE — Brazil" },
       { label: "Age", value: "20 years old" },

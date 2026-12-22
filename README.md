@@ -88,8 +88,16 @@ Copie `.env.example` para `.env` (o arquivo `.env` está no `.gitignore`). Nada 
 ├─ docs/                      # capturas usadas neste README
 ├─ public/
 │  ├─ projects/               # prints dos projetos (WebP 3:2 — hoje placeholders "PRINT PENDENTE")
-│  ├─ favicon.svg             # monograma "chl."
-│  ├─ apple-touch-icon.png
+│  ├─ favicon.ico             # favicon multi-tamanho (16/32/48 px, fundo transparente)
+│  ├─ favicon-16x16.png       # PNGs com fundo transparente (16, 32, 48 e 96 px)
+│  ├─ favicon-32x32.png
+│  ├─ favicon-48x48.png
+│  ├─ favicon-96x96.png
+│  ├─ apple-touch-icon.png    # 180×180, fundo preto opaco (iOS)
+│  ├─ icon-192.png            # ícones do manifest (192 e 512 px)
+│  ├─ icon-512.png
+│  ├─ site.webmanifest
+│  ├─ favicon-chl.jpeg        # arte original do logo "chl." (fonte dos ícones)
 │  ├─ og-image.png            # imagem de prévia 1200×630 (OG/Twitter)
 │  └─ robots.txt
 ├─ src/
@@ -126,7 +134,9 @@ Todo o conteúdo textual e os dados pessoais ficam em `src/data/` — os compone
 | `index.html` | Título, descrição, Open Graph/Twitter padrão (pt-BR) e script que evita flash de tema/idioma. |
 | `public/projects/*.webp` | Prints dos projetos (1480×1000, 3:2). |
 | `public/og-image.png` | Imagem de compartilhamento 1200×630. |
-| `public/favicon.svg` | Favicon (monograma `chl.`). |
+| `public/favicon.ico`, `public/favicon-{16x16,32x32,48x48,96x96}.png`, `public/icon-{192,512}.png` | Favicons com fundo transparente, gerados a partir de `public/favicon-chl.jpeg` (logo `chl.` roxo). |
+| `public/apple-touch-icon.png` | Ícone 180×180 para iOS, com fundo preto opaco. |
+| `public/site.webmanifest` | Manifest com os ícones de 192 e 512 px (Android/PWA). |
 
 **Como os placeholders se resolvem sozinhos:**
 
