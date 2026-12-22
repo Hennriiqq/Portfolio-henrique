@@ -8,7 +8,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
  *    horizontais (trackpad/deltaX, shift+roda) giram a fita; arrastar com mouse/dedo continua funcionando.
  * 2. Sem WebGL2 / contexto perdido: o componente avisa via `onUnsupported` para a seção exibir
  *    a grade acessível (ProjectGrid). Reduced motion é tratado na seção, que nem monta o canvas.
- * 3. `accent`, `ink` e textos de ajuda são props/localizados pela seção (paleta e idioma do site).
+ * `accent`, `ink` e textos de ajuda são props/localizados pela seção (paleta e idioma do site).
  * 4. Acessibilidade: a lista `sr-only` continua para leitores de tela, vira uma faixa visível ao
  *    receber foco (CSS .arc-list:focus-within) e, ao focar um item, a fita desliza até o projeto.
  *    O painel é focável e responde a ArrowLeft / ArrowRight.
@@ -23,16 +23,15 @@ export type ArcItem = {
   title: string;
   /** A line or two under the picture. */
   caption?: string;
-  /** Where the panel links to, if anywhere. */
-  href?: string;
+  /** Where the panel links to. */
+  href: string;
 };
 
-export type ArcLabels = {
+type ArcLabels = {
   region?: string;
   roleDescription?: string;
   list?: string;
   hint?: string;
-  linkPending?: string;
 };
 
 type Props = {
@@ -142,7 +141,7 @@ void main() {
   o = col * shown;
 }`;
 
-export function ArcGallery({
+function ArcGallery({
   items,
   curve = 1,
   split = 1,
@@ -170,7 +169,6 @@ export function ArcGallery({
   const roleDescription = labels?.roleDescription ?? "carrossel";
   const listLabel = labels?.list ?? "Lista de projetos";
   const hint = labels?.hint ?? "Use as setas esquerda e direita para navegar. Pressione Tab para acessar a lista de projetos.";
-  const linkPending = labels?.linkPending ?? "Link em breve";
 
   useEffect(() => {
     settings.current = { curve, split, parallax };
@@ -472,7 +470,7 @@ export function ArcGallery({
         ptr.on += (onGoal - ptr.on) * (1 - Math.exp(-dt * 9));
         dot.style.transform = `translate3d(${(W / 2 + ptr.x).toFixed(1)}px, ${(H / 2 + ptr.y).toFixed(1)}px, 0) translate(-50%, -50%) scale(${ptr.on.toFixed(3)})`;
       }
-      el.style.cursor = hovered >= 0 && items[hovered]?.href ? "pointer" : "";
+      el.style.cursor = hovered >= 0 ? "pointer" : "";
 
       // Rest once the reveal is done and the strip, the swell and the cursor have all settled, or when off screen; the
       // wheel, the pointer or a resize wakes it.
@@ -598,9 +596,9 @@ export function ArcGallery({
         const hit = hits.find((h) => Math.abs(tx - h.x) < size.w / 2 && ty > top && ty < top + size.img);
         if (hit) at = hit.i;
       }
-      const href = at >= 0 ? items[at]?.href : undefined;
       // Nova aba: o visitante não perde o portfólio ao abrir o projeto.
-      if (href) window.open(href, "_blank", "noopener,noreferrer");
+      const target = at >= 0 ? items[at] : undefined;
+      if (target) window.open(target.href, "_blank", "noopener,noreferrer");
     };
     // O scroll VERTICAL nunca é capturado: a página passa pela seção normalmente.
     // Só gestos horizontais (trackpad: deltaX dominante; mouse: Shift + roda) giram a fita.
@@ -718,38 +716,19 @@ export function ArcGallery({
             const text = `${it.title} — ${it.caption ?? ""}`;
             return (
               <li key={`${it.title}-${i}`}>
-                {it.href ? (
-                  <a
-                    href={it.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-current={activeIndex === i ? "true" : undefined}
-                    onFocus={() => {
-                      setActiveIndex(i);
-                      focusItemRef.current(i);
-                    }}
-                    onBlur={() => setActiveIndex((current) => (current === i ? -1 : current))}
-                  >
-                    {text}
-                  </a>
-                ) : (
-                  // Link ainda não enviado (pendente): continua focável para o teclado alcançar
-                  // todos os projetos e girar a fita, mas anuncia que está desabilitado.
-                  <span
-                    role="link"
-                    aria-disabled="true"
-                    tabIndex={0}
-                    data-pending
-                    aria-current={activeIndex === i ? "true" : undefined}
-                    onFocus={() => {
-                      setActiveIndex(i);
-                      focusItemRef.current(i);
-                    }}
-                    onBlur={() => setActiveIndex((current) => (current === i ? -1 : current))}
-                  >
-                    {text} · {linkPending}
-                  </span>
-                )}
+                <a
+                  href={it.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-current={activeIndex === i ? "true" : undefined}
+                  onFocus={() => {
+                    setActiveIndex(i);
+                    focusItemRef.current(i);
+                  }}
+                  onBlur={() => setActiveIndex((current) => (current === i ? -1 : current))}
+                >
+                  {text}
+                </a>
               </li>
             );
           })}

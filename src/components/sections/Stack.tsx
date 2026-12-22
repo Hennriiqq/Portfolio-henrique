@@ -1,8 +1,7 @@
-import { PendingBadge } from "@/components/ui/PendingBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { stackIconSizing, stackIcons } from "@/components/ui/stack-icons";
-import { stack, stackDraft, type StackItem } from "@/data/stack";
+import { stack, type StackItem } from "@/data/stack";
 import { useLocale } from "@/hooks/useLocale";
 import { useInViewOnce } from "@/hooks/useInViewOnce";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -11,7 +10,6 @@ import { renderMarkup } from "@/lib/markup";
 /**
  * Stack em duas faixas circulares que correm em sentidos opostos (referência "integration-hero"),
  * com as tecnologias reais do Carlos. Só nomes e ícones — sem níveis ou porcentagens inventados.
- * O selo "Lista provisória — confirmar" só aparece se `stackDraft` voltar a true.
  */
 
 // Cada metade do trilho precisa ser mais larga que a seção para o laço não abrir buraco.
@@ -99,11 +97,6 @@ export function Stack() {
               </h2>
             </Reveal>
           </div>
-          {stackDraft ? (
-            <Reveal delay={0.1}>
-              <PendingBadge>{t.stack.draftNote}</PendingBadge>
-            </Reveal>
-          ) : null}
         </div>
 
         <Reveal delay={0.08} className="mt-14 lg:mt-20">

@@ -1,6 +1,5 @@
 /** Configuração neutra do site (não muda com o idioma). */
 export const SITE = {
-  url: (import.meta.env.VITE_SITE_URL || "http://localhost:5173").replace(/\/+$/, ""),
   storageKeys: { theme: "chl-theme", locale: "chl-locale" },
   sections: ["inicio", "sobre", "projetos", "stack", "formacao", "contato"] as const,
 } as const;

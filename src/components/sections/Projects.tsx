@@ -66,7 +66,7 @@ export function Projects() {
     </div>
   );
 
-  // Cabeçalho sobreposto ao palco do carrossel (título, ajuda de interação e selos pendentes).
+  // Cabeçalho sobreposto ao palco do carrossel (título e ajuda de interação).
   const stageOverlay = (
     <>
       <SectionTitle t={t} className="eyebrow flex items-center gap-3 text-muted" />
@@ -119,7 +119,6 @@ export function Projects() {
               roleDescription: t.projects.roleDescription,
               list: t.projects.listLabel,
               hint: t.projects.keyboardHint,
-              linkPending: t.projects.linkPending,
             }}
             onUnsupported={() => setLost(true)}
           >

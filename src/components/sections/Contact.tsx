@@ -36,20 +36,13 @@ function ChannelRow({
   label,
   icon,
   children,
-  pending = false,
 }: {
   label: string;
   icon: ReactNode;
   children: ReactNode;
-  pending?: boolean;
 }) {
   return (
-    <li
-      className={cn(
-        "flex flex-col gap-3 border-t border-line py-5 last:border-b sm:flex-row sm:items-center sm:gap-5",
-        pending && "sm:py-4",
-      )}
-    >
+    <li className="flex flex-col gap-3 border-t border-line py-5 last:border-b sm:flex-row sm:items-center sm:gap-5">
       {/* Ícone no lugar do nome do canal; o texto fica só para leitores de tela. */}
       <span className="flex shrink-0 items-center">
         <span
@@ -67,15 +60,6 @@ function ChannelRow({
   );
 }
 
-function PendingValue({ text, badge }: { text: string; badge: string }) {
-  return (
-    <>
-      <span className="text-[0.9375rem] tracking-[0.03em] text-muted">{text}</span>
-      <PendingBadge tone="muted">{badge}</PendingBadge>
-    </>
-  );
-}
-
 function EmailChannel({ t }: { t: Copy }) {
   const [copy, setCopy] = useState<CopyState>("idle");
   const timer = useRef<number | null>(null);
@@ -88,17 +72,6 @@ function EmailChannel({ t }: { t: Copy }) {
   );
 
   const email = profile.email;
-  if (!email) {
-    return (
-      <ChannelRow
-        label={t.contact.channels.email}
-        icon={<MailIcon className="text-[1.2rem]" />}
-        pending
-      >
-        <PendingValue text={t.contact.emailPending} badge={t.badge.pending} />
-      </ChannelRow>
-    );
-  }
 
   const handleCopy = async () => {
     if (timer.current !== null) window.clearTimeout(timer.current);
@@ -150,34 +123,26 @@ function SocialChannel({
   icon,
   href,
   host,
-  pendingText,
-  pendingBadge,
   externalNote,
 }: {
   label: string;
   icon: ReactNode;
-  href: string | null;
+  href: string;
   host: string;
-  pendingText: string;
-  pendingBadge: string;
   externalNote: string;
 }) {
   return (
-    <ChannelRow label={label} icon={icon} pending={!href}>
-      {href ? (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 text-[1.0625rem] font-medium text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-accent"
-        >
-          <span className="break-all">{host}</span>
-          <ArrowUpRight className="shrink-0 text-[1.05rem] text-muted transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-          <span className="sr-only">({externalNote})</span>
-        </a>
-      ) : (
-        <PendingValue text={pendingText} badge={pendingBadge} />
-      )}
+    <ChannelRow label={label} icon={icon}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group inline-flex items-center gap-2 text-[1.0625rem] font-medium text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-accent"
+      >
+        <span className="break-all">{host}</span>
+        <ArrowUpRight className="shrink-0 text-[1.05rem] text-muted transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+        <span className="sr-only">({externalNote})</span>
+      </a>
     </ChannelRow>
   );
 }
@@ -207,8 +172,7 @@ function validate(values: Values, t: Copy): Errors {
   return errors;
 }
 
-function hostOf(url: string | null): string {
-  if (!url) return "";
+function hostOf(url: string): string {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
@@ -533,8 +497,6 @@ export function Contact() {
                 icon={<GitHubIcon className="text-[1.15rem]" />}
                 href={profile.github}
                 host={hostOf(profile.github)}
-                pendingText={t.contact.linkPending}
-                pendingBadge={t.badge.pending}
                 externalNote={t.a11y.external}
               />
               <SocialChannel
@@ -542,8 +504,6 @@ export function Contact() {
                 icon={<LinkedInIcon className="text-[1.1rem]" />}
                 href={profile.linkedin}
                 host={hostOf(profile.linkedin)}
-                pendingText={t.contact.linkPending}
-                pendingBadge={t.badge.pending}
                 externalNote={t.a11y.external}
               />
             </ul>

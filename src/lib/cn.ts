@@ -1,4 +1,4 @@
-export type ClassValue = string | false | null | undefined;
+type ClassValue = string | false | null | undefined;
 
 /** Junta classes condicionais sem dependências externas. */
 export function cn(...values: ClassValue[]): string {

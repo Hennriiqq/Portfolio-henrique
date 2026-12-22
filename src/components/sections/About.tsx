@@ -1,7 +1,6 @@
 import { Reveal } from "@/components/ui/Reveal";
 import { ScrollWordReveal } from "@/components/ui/ScrollWordReveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { SocialLinks } from "@/components/ui/SocialLinks";
 import { useLocale } from "@/hooks/useLocale";
 import { renderMarkup } from "@/lib/markup";
 
@@ -56,9 +55,6 @@ export function About() {
             text={t.about.statement}
             className="text-[clamp(1.2rem,2.35vw,1.9rem)] leading-[1.38] tracking-[-0.01em] text-ink"
           />
-          <Reveal delay={0.1} className="mt-10">
-            <SocialLinks channels={["linkedin", "github"]} />
-          </Reveal>
           <Reveal className="mt-12 lg:hidden">
             {metaList}
           </Reveal>

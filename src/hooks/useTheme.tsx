@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { SITE } from "@/data/site";
 
-export type Theme = "light" | "dark";
+type Theme = "light" | "dark";
 
 type ThemeValue = {
   theme: Theme;

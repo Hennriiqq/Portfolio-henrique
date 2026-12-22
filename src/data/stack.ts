@@ -2,10 +2,7 @@
  * Stack definitiva do Carlos (somente nomes, como ele pediu na pergunta 12):
  * as tecnologias dos projetos e deste portfólio + Next.js, Nest.js e Bootstrap,
  * que ele confirmou como as últimas da lista.
- * `stackDraft = false` remove o selo "Lista provisória — confirmar" da seção.
  */
-export const stackDraft = false;
-
 export type StackIconId =
   | "react"
   | "typescript"

@@ -59,5 +59,3 @@ export function useLocale(): LocaleValue {
 export function useT(): Copy {
   return useLocale().t;
 }
-
-export type { Copy, Locale };

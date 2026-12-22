@@ -26,7 +26,7 @@ export const education = {
  * nenhuma experiência formal. O array fica pronto para receber registros reais;
  * enquanto vazio, a seção mostra só a formação + a linha "em busca da primeira oportunidade".
  */
-export type Experience = {
+type Experience = {
   role: Record<Locale, string>;
   company: string;
   period: Record<Locale, string>;

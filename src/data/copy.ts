@@ -3,16 +3,13 @@
  * pergunta 19 — revisar com o Carlos). Nenhum fato sobre ele é criado aqui:
  * os dados pessoais vivem em profile.ts / projects.ts / stack.ts / education.ts.
  *
- * Marcação: `*texto*` vira itálico serifado em destaque (ver parseMarkup em lib/text.tsx).
- * Textos marcados com "draft" foram redigidos por mim (pergunta 5) e exibem o selo
- * "Rascunho — revisar" até o Carlos aprovar.
+ * Marcação: `*texto*` vira itálico serifado em destaque (ver renderMarkup em lib/markup.tsx).
  */
 
 export type Locale = "pt" | "en";
 
 export type Copy = {
   meta: { title: string; description: string; ogLocale: string; htmlLang: string };
-  badge: { draft: string; pending: string };
   nav: { about: string; projects: string; stack: string; education: string; contact: string; home: string };
   a11y: {
     skipToContent: string;
@@ -30,17 +27,11 @@ export type Copy = {
     portfolioLabel: string;
     availability: string;
     role: string;
-    phrase: string;
     contactCta: string;
     projectsCta: string;
     cvCta: string;
-    cvPending: string;
     photoAlt: string;
-    photoPending: string;
-    scrollCue: string;
     socialLabel: string;
-    socialLinkPending: string;
-    socialLinksPending: string;
   };
   about: {
     index: string;
@@ -59,14 +50,11 @@ export type Copy = {
     regionLabel: string;
     listLabel: string;
     keyboardHint: string;
-    linkPending: string;
     loadingLabel: string;
     fallbackNote: string;
-    imagePlaceholderAlt: string;
-    imagePending: string;
     roleDescription: string;
   };
-  stack: { index: string; label: string; heading: string; draftNote: string; iconsLabel: string };
+  stack: { index: string; label: string; heading: string; iconsLabel: string };
   education: {
     index: string;
     label: string;
@@ -82,8 +70,6 @@ export type Copy = {
     heading: string;
     lede: string;
     channels: { email: string; github: string; linkedin: string };
-    emailPending: string;
-    linkPending: string;
     copyButton: string;
     copiedButton: string;
     copyError: string;
@@ -118,7 +104,6 @@ const pt: Copy = {
     ogLocale: "pt_BR",
     htmlLang: "pt-BR",
   },
-  badge: { draft: "Rascunho — revisar", pending: "Pendente" },
   nav: { about: "Sobre", projects: "Projetos", stack: "Stack", education: "Formação", contact: "Contato", home: "Início" },
   a11y: {
     skipToContent: "Pular para o conteúdo",
@@ -136,25 +121,17 @@ const pt: Copy = {
     portfolioLabel: "Portfólio — 2026",
     availability: "Disponível para estágio ou vaga júnior",
     role: "Desenvolvedor FullStack Júnior",
-    // Rascunho redigido a partir do briefing, usando só fatos confirmados (pergunta 5).
-    phrase:
-      "Estudante de ADS na UNINASSAU, em Fortaleza. Desenvolvo projetos com React, TypeScript e JavaScript e me especializo em *FullStack*.",
     contactCta: "Contato",
     projectsCta: "Projetos",
     cvCta: "Currículo",
-    cvPending: "PDF pendente",
     photoAlt: "Retrato de Carlos Henrique Leite",
-    photoPending: "Foto pendente",
-    scrollCue: "Role para explorar",
     socialLabel: "Redes sociais",
-    socialLinkPending: "Link pendente",
-    socialLinksPending: "Links pendentes",
   },
   about: {
     index: "01",
     label: "Sobre",
     heading: "Sobre *mim*.",
-    // Rascunho (pergunta 5/6): só fatos confirmados. Revisar com o Carlos.
+    // Só fatos confirmados.
     statement:
       "Tenho 20 anos, moro em Fortaleza e curso o 4º período de *Análise e Desenvolvimento de Sistemas* na UNINASSAU. Estou me especializando em *FullStack* e construindo projetos na prática. Busco minha primeira oportunidade como desenvolvedor júnior ou estagiário, para aprender com um time e contribuir com projetos reais.",
     meta: [
@@ -176,18 +153,14 @@ const pt: Copy = {
     listLabel: "Lista de projetos",
     keyboardHint:
       "Use as setas esquerda e direita para navegar entre os projetos. Pressione Tab para acessar a lista de links.",
-    linkPending: "Link em breve",
     loadingLabel: "Carregando projetos…",
     fallbackNote: "Visualização em grade — modo sem animação ou sem WebGL.",
-    imagePlaceholderAlt: "imagem provisória — print pendente",
-    imagePending: "[PRINT PENDENTE]",
     roleDescription: "carrossel",
   },
   stack: {
     index: "03",
     label: "Stack",
     heading: "Minhas *stacks*.",
-    draftNote: "Lista provisória — confirmar",
     iconsLabel: "Tecnologias da stack",
   },
   education: {
@@ -205,8 +178,6 @@ const pt: Copy = {
     heading: "Vamos *conversar*?",
     lede: "",
     channels: { email: "E-mail", github: "GitHub", linkedin: "LinkedIn" },
-    emailPending: "[EMAIL PENDENTE]",
-    linkPending: "[LINK PENDENTE]",
     copyButton: "Copiar",
     copiedButton: "Copiado",
     copyError: "Falha ao copiar",
@@ -251,7 +222,6 @@ const en: Copy = {
     ogLocale: "en_US",
     htmlLang: "en",
   },
-  badge: { draft: "Draft — review", pending: "Pending" },
   nav: { about: "About", projects: "Projects", stack: "Stack", education: "Education", contact: "Contact", home: "Home" },
   a11y: {
     skipToContent: "Skip to content",
@@ -269,18 +239,11 @@ const en: Copy = {
     portfolioLabel: "Portfolio — 2026",
     availability: "Open to internships and junior roles",
     role: "Junior FullStack Developer",
-    phrase:
-      "ADS student at UNINASSAU in Fortaleza. I build projects with React, TypeScript and JavaScript while specializing in *FullStack*.",
     contactCta: "Contact",
     projectsCta: "Projects",
     cvCta: "Résumé",
-    cvPending: "PDF pending",
     photoAlt: "Portrait of Carlos Henrique Leite",
-    photoPending: "Photo pending",
-    scrollCue: "Scroll to explore",
     socialLabel: "Social profiles",
-    socialLinkPending: "Link pending",
-    socialLinksPending: "Links pending",
   },
   about: {
     index: "01",
@@ -307,18 +270,14 @@ const en: Copy = {
     listLabel: "Projects list",
     keyboardHint:
       "Use the left and right arrow keys to browse projects. Press Tab to reach the list of links.",
-    linkPending: "Link coming soon",
     loadingLabel: "Loading projects…",
     fallbackNote: "Grid view — reduced-motion mode or WebGL unavailable.",
-    imagePlaceholderAlt: "placeholder image — screenshot pending",
-    imagePending: "[PRINT PENDING]",
     roleDescription: "carousel",
   },
   stack: {
     index: "03",
     label: "Stack",
     heading: "My *stack*.",
-    draftNote: "Provisional list — to confirm",
     iconsLabel: "Stack technologies",
   },
   education: {
@@ -336,8 +295,6 @@ const en: Copy = {
     heading: "Let's *talk*?",
     lede: "Open to internships and junior roles. Reach me by email, on social or through the form.",
     channels: { email: "Email", github: "GitHub", linkedin: "LinkedIn" },
-    emailPending: "[EMAIL PENDING]",
-    linkPending: "[LINK PENDING]",
     copyButton: "Copy",
     copiedButton: "Copied",
     copyError: "Copy failed",
@@ -375,13 +332,3 @@ const en: Copy = {
 };
 
 export const copy: Record<Locale, Copy> = { pt, en };
-
-/**
- * Textos redigidos por mim (pergunta 5/6) e ainda não aprovados pelo Carlos.
- * Enquanto forem `true`, a interface mostra o selo "Rascunho — revisar".
- * Quando ele aprovar, mude para `false`.
- */
-export const copyDrafts = {
-  heroPhrase: true,
-  aboutStatement: true,
-} as const;

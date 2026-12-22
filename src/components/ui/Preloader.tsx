@@ -8,7 +8,7 @@ const HOLD_MS = 680;
 const EXIT_MS = 520;
 
 /**
- * Preloader curto: monograma + contador + linha de progresso; a cortina sobe e revela o hero.
+ * Preloader curto: ícone da marca + contador + linha de progresso; a cortina sobe e revela o hero.
  * Só é montado quando o usuário não pediu reduced motion.
  */
 export function Preloader({ onReveal, onFinish }: { onReveal: () => void; onFinish: () => void }) {
@@ -61,9 +61,15 @@ export function Preloader({ onReveal, onFinish }: { onReveal: () => void; onFini
         </div>
 
         <div className="flex items-end justify-between gap-6">
-          <span className="-mb-[0.05em] font-display text-[clamp(5.5rem,20vw,14rem)] leading-[0.78] tracking-[-0.03em] italic">
-            chl<span className="text-accent">.</span>
-          </span>
+          <img
+            src="/icon-512.png"
+            alt=""
+            width={512}
+            height={512}
+            draggable={false}
+            fetchPriority="high"
+            className="h-[clamp(6.5rem,22vw,15rem)] w-auto select-none"
+          />
           <span className="font-display text-[clamp(2.75rem,8vw,6rem)] leading-none tracking-[-0.02em] tabular-nums">
             {String(count).padStart(3, "0")}
           </span>

@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "solid" | "outline" | "accent" | "icon" | "text";
+type ButtonVariant = "solid" | "outline" | "accent" | "icon" | "text";
 
 /** Classes compartilhadas por botões e links com aparência de botão. */
 export function buttonClasses(variant: ButtonVariant = "solid", className?: string): string {

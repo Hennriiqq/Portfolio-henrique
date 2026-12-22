@@ -4,9 +4,9 @@ import { Fragment, type ReactNode } from "react";
  * Marcação mínima usada em copy.ts: `*texto*` vira destaque em itálico serifado com o acento.
  * Ex.: "Vamos *conversar*?" → "Vamos " + <em>conversar</em> + "?"
  */
-export type MarkupSegment = { text: string; em: boolean };
+type MarkupSegment = { text: string; em: boolean };
 
-export function parseMarkup(source: string): MarkupSegment[] {
+function parseMarkup(source: string): MarkupSegment[] {
   const segments: MarkupSegment[] = [];
   const parts = source.split("*");
   parts.forEach((part, index) => {

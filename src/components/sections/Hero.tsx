@@ -2,7 +2,6 @@ import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useRef, type MouseEvent as ReactMouseEvent, type PointerEvent } from "react";
 import { buttonClasses } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Magnetic";
-import { PendingBadge } from "@/components/ui/PendingBadge";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 import { profile } from "@/data/profile";
 import { useLocale } from "@/hooks/useLocale";
@@ -18,7 +17,7 @@ const STAGE_CELL = { gridArea: "stage" } as const;
 /**
  * Hero na composição "nome atrás do retrato":
  * - o nome em duas linhas gigantes (Archivo Black, roxo de acento) forma o fundo;
- * - o retrato fica centralizado na frente (enquanto a foto não chega, um espaço reservado marcado);
+ * - o retrato fica centralizado na frente;
  * - chip de cargo logo abaixo do retrato, seguido dos botões de ícone LinkedIn e GitHub;
  * - barra inferior com Contato, Currículo, Projetos e a seta de scroll.
  * Parallax sutil no ponteiro (nome e foto em sentidos opostos, ≤ 14 px, com mola) e revelação após o preloader.
@@ -72,12 +71,11 @@ export function Hero({ ready }: { ready: boolean }) {
 
   const lastIndex = profile.nameLines.length - 1;
 
-  // Redes do hero: botões circulares só com o ícone; viram links externos quando profile.linkedin/github existem.
+  // Redes do hero: botões circulares só com o ícone (links externos).
   const socialLinks = [
     { key: "linkedin", label: t.contact.channels.linkedin, href: profile.linkedin, Icon: LinkedInIcon },
     { key: "github", label: t.contact.channels.github, href: profile.github, Icon: GitHubIcon },
   ] as const;
-  const pendingSocial = socialLinks.filter((link) => !link.href).length;
 
   return (
     <section
@@ -134,33 +132,18 @@ export function Hero({ ready }: { ready: boolean }) {
                   transition={reduced ? { duration: 0 } : { duration: 1, ease: EASE, delay: 0.22 }}
                   className="relative aspect-[5/6] w-full overflow-hidden rounded-[1.6rem] border border-ink/10 bg-surface shadow-[0_34px_60px_-34px_rgba(12,11,10,0.6)] sm:rounded-[2rem]"
                 >
-                  {profile.photoUrl ? (
-                    <img
-                      src={profile.photoUrl}
-                      srcSet={profile.photoSrcSet ?? undefined}
-                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 230px, 150px"
-                      alt={t.hero.photoAlt}
-                      width={1080}
-                      height={1296}
-                      loading="eager"
-                      fetchPriority="high"
-                      decoding="async"
-                      className="size-full object-cover"
-                    />
-                  ) : (
-                    /* Foto ainda não enviada: espaço reservado com o monograma e o selo de pendência. */
-                    <div className="diag-lines flex size-full flex-col items-center justify-center gap-3.5 px-3 sm:gap-4">
-                      <span
-                        aria-hidden="true"
-                        className="font-display text-[clamp(2.2rem,9vw,4rem)] leading-none tracking-[-0.04em] text-ink italic"
-                      >
-                        chl<span className="text-accent not-italic">.</span>
-                      </span>
-                      <PendingBadge tone="muted" className="bg-surface">
-                        {t.hero.photoPending}
-                      </PendingBadge>
-                    </div>
-                  )}
+                  <img
+                    src={profile.photoUrl}
+                    srcSet={profile.photoSrcSet}
+                    sizes="(min-width: 1024px) 320px, (min-width: 640px) 230px, 150px"
+                    alt={t.hero.photoAlt}
+                    width={1080}
+                    height={1296}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="size-full object-cover"
+                  />
                 </motion.div>
               </motion.figure>
             </div>
@@ -186,39 +169,20 @@ export function Hero({ ready }: { ready: boolean }) {
                 {socialLinks.map((social) => (
                   <li key={social.key}>
                     <Magnetic className="inline-block">
-                      {social.href ? (
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`${social.label} (${t.a11y.external})`}
-                          title={social.label}
-                          className={buttonClasses("icon")}
-                        >
-                          <social.Icon className="text-[1.2rem] transition-transform duration-300 group-hover/btn:-translate-y-0.5" />
-                        </a>
-                      ) : (
-                        // Link ainda não enviado: botão desabilitado + selo de pendência abaixo da dupla.
-                        <button
-                          type="button"
-                          disabled
-                          aria-label={`${social.label} — ${pendingSocial === 1 ? t.hero.socialLinkPending : t.hero.socialLinksPending}`}
-                          aria-describedby={pendingSocial > 0 ? "hero-social-pending" : undefined}
-                          title={social.label}
-                          className={buttonClasses("icon")}
-                        >
-                          <social.Icon className="text-[1.2rem]" />
-                        </button>
-                      )}
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${social.label} (${t.a11y.external})`}
+                        title={social.label}
+                        className={buttonClasses("icon")}
+                      >
+                        <social.Icon className="text-[1.2rem] transition-transform duration-300 group-hover/btn:-translate-y-0.5" />
+                      </a>
                     </Magnetic>
                   </li>
                 ))}
               </ul>
-              {pendingSocial > 0 ? (
-                <PendingBadge id="hero-social-pending">
-                  {pendingSocial === 1 ? t.hero.socialLinkPending : t.hero.socialLinksPending}
-                </PendingBadge>
-              ) : null}
             </motion.div>
           </div>
         </div>
@@ -235,30 +199,18 @@ export function Hero({ ready }: { ready: boolean }) {
                 </a>
               </Magnetic>
 
-              {profile.cvUrl ? (
-                <Magnetic className="order-3 inline-block xl:order-2">
-                  <a
-                    href={profile.cvUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={buttonClasses("outline")}
-                  >
-                    {t.hero.cvCta}
-                    <ArrowUpRight className="text-[1.1rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                  </a>
-                </Magnetic>
-              ) : (
-                // Currículo ainda não enviado (pergunta 7): botão desabilitado + selo visível.
-                <span className="order-3 inline-flex flex-wrap items-center justify-center gap-2.5 xl:order-2">
-                  <button type="button" disabled className={buttonClasses("outline")} aria-describedby="cv-pending">
-                    {t.hero.cvCta}
-                    <ArrowUpRight className="text-[1.1rem]" />
-                  </button>
-                  <PendingBadge id="cv-pending">{t.hero.cvPending}</PendingBadge>
-                </span>
-              )}
+              <Magnetic className="order-3 inline-block xl:order-2">
+                <a
+                  href={profile.cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonClasses("outline")}
+                >
+                  {t.hero.cvCta}
+                  <ArrowUpRight className="text-[1.1rem] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                </a>
+              </Magnetic>
             </div>
-            
 
             {/* No DOM o Projetos vem antes da seta (ordem visual no mobile); no desktop o grid
                 posiciona cada grupo explicitamente: CTAs+currículo à esquerda, seta no centro, Projetos à direita. */}
