@@ -156,7 +156,7 @@ const pt: Copy = {
     heading: "Sobre *mim*.",
     // Rascunho (pergunta 5/6): só fatos confirmados. Revisar com o Carlos.
     statement:
-      "Tenho 20 anos, moro em Fortaleza e curso o 4º período de *Análise e Desenvolvimento de Sistemas* na UNINASSAU. Estou me especializando em *FullStack* e construindo projetos com React, TypeScript e JavaScript. Busco minha primeira oportunidade como desenvolvedor júnior ou estagiário, para aprender com um time e contribuir com projetos reais.",
+      "Tenho 20 anos, moro em Fortaleza e curso o 4º período de *Análise e Desenvolvimento de Sistemas* na UNINASSAU. Estou me especializando em *FullStack* e construindo projetos para prática. Busco minha primeira oportunidade como desenvolvedor júnior ou estagiário, para aprender com um time e contribuir com projetos reais.",
     meta: [
       { label: "Localização", value: "Fortaleza, CE — Brasil" },
       { label: "Idade", value: "20 anos" },
@@ -186,7 +186,7 @@ const pt: Copy = {
   stack: {
     index: "03",
     label: "Stack",
-    heading: "Minha *stack*.",
+    heading: "Minhas *stacks*.",
     draftNote: "Lista provisória — confirmar",
     iconsLabel: "Tecnologias da stack",
   },
@@ -203,7 +203,7 @@ const pt: Copy = {
     index: "05",
     label: "Contato",
     heading: "Vamos *conversar*?",
-    lede: "Disponível para estágio ou vaga júnior. Me chame por e-mail, pelas redes ou pelo formulário.",
+    lede: "",
     channels: { email: "E-mail", github: "GitHub", linkedin: "LinkedIn" },
     emailPending: "[EMAIL PENDENTE]",
     linkPending: "[LINK PENDENTE]",

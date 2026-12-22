@@ -1,5 +1,4 @@
 import { lazy, Suspense, useState } from "react";
-import { PendingBadge } from "@/components/ui/PendingBadge";
 import { ProjectGrid } from "@/components/ui/ProjectGrid";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import type { Copy } from "@/data/copy";
@@ -14,15 +13,6 @@ import { renderMarkup } from "@/lib/markup";
 /** Code splitting: o WebGL e os shaders só baixam quando a seção se aproxima da viewport. */
 const ArcGallery = lazy(() => import("@/components/ui/arc-gallery"));
 
-function PendingFlags({ t }: { t: Copy }) {
-  if (!projectDrafts.images && !projectDrafts.links) return null;
-  return (
-    <p className="mt-4 flex flex-wrap items-center gap-2">
-      {projectDrafts.images ? <PendingBadge tone="muted">{t.projects.imagePending}</PendingBadge> : null}
-      {projectDrafts.links ? <PendingBadge tone="muted">{t.contact.linkPending}</PendingBadge> : null}
-    </p>
-  );
-}
 
 function SectionTitle({ t, className }: { t: Copy; className?: string }) {
   return (
@@ -84,7 +74,6 @@ export function Projects() {
         <span className="pointer-coarse:hidden">{t.projects.helpDesktop}</span>
         <span className="hidden pointer-coarse:inline">{t.projects.helpTouch}</span>
       </p>
-      <PendingFlags t={t} />
     </>
   );
 

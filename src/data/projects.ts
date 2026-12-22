@@ -20,30 +20,30 @@ export const projects: Project[] = [
   {
     id: "dashboard",
     title: "Dashboard de Controle Financeiro",
-    caption: "React · Vercel",
+    caption: "React · Typescript · Node.js",
     image: "/projects/dashboard.webp",
-    href: null,
+    href: `https://github.com/Hennriiqq/Dashboard-Controle-financeiro`,
   },
   {
     id: "chronos",
     title: "Chronos",
-    caption: "React · Vercel",
+    caption: "React · Typescript · Tailwind",
     image: "/projects/chronos.webp",
-    href: null,
+    href: `https://github.com/Hennriiqq/chronos-pomodoro`,
   },
   {
     id: "radar-clima",
     title: "Radar de Clima",
     caption: "JavaScript",
     image: "/projects/radar-clima.webp",
-    href: null,
+    href: `https://github.com/Hennriiqq/Radar-de-Clima`,
   },
   {
     id: "Planeta Animal",
     title: "Landing Page Pet Shop",
-    caption: "React · Vercel",
+    caption: "React · Typescript",
     image: "/projects/planeta-animal.webp",
-    href: null,
+    href: `https://github.com/Hennriiqq/planeta-animal`,
   },
 ];
 
