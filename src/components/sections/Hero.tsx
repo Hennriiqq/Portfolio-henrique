@@ -255,6 +255,7 @@ export function Hero({ ready }: { ready: boolean }) {
                 </span>
               )}
             </div>
+            
 
             {/* No DOM o Projetos vem antes da seta (ordem visual no mobile); no desktop o grid
                 posiciona cada grupo explicitamente: CTAs+currículo à esquerda, seta no centro, Projetos à direita. */}
@@ -273,9 +274,6 @@ export function Hero({ ready }: { ready: boolean }) {
                 onClick={() => scrollToId("sobre")}
                 className="group flex flex-col items-center gap-2 rounded-full text-center"
               >
-                <span className="eyebrow text-muted transition-colors duration-300 group-hover:text-ink">
-                  {t.hero.scrollCue}
-                </span>
                 <span
                   aria-hidden="true"
                   className="grid size-9 place-items-center rounded-full border border-ink/20 text-ink transition-[background-color,border-color,color] duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-paper"

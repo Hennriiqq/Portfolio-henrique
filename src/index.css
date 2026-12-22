@@ -10,7 +10,7 @@
   --ink: #1b1a17;
   --muted: #6f6b64;
   --line: #ded9cf;
-  --accent: #c487e7;
+  --accent: #b765e7;
   --accent-ink: #faf8f4;
   /* Nome gigante do hero atrás do retrato: roxo aprofundado no claro para passar de 3:1 no paper. */
   --name: color-mix(in srgb, var(--accent) 78%, var(--ink));
@@ -23,7 +23,7 @@
   --ink: #ede9e1;
   --muted: #a39d93;
   --line: #2e2c27;
-  --accent: #c487e7;
+  --accent: #b765e7;
   --accent-ink: #141312;
   /* No escuro o acento claro já contrasta ~7:1 com o paper. */
   --name: var(--accent);

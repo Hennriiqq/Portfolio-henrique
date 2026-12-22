@@ -39,10 +39,10 @@ export const projects: Project[] = [
     href: null,
   },
   {
-    id: "lista-tarefas",
-    title: "Lista de Tarefas",
-    caption: "JavaScript",
-    image: "/projects/lista-tarefas.webp",
+    id: "Planeta Animal",
+    title: "Landing Page Pet Shop",
+    caption: "React · Vercel",
+    image: "/projects/planeta-animal.webp",
     href: null,
   },
 ];

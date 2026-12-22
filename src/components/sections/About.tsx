@@ -57,7 +57,7 @@ export function About() {
             className="text-[clamp(1.2rem,2.35vw,1.9rem)] leading-[1.38] tracking-[-0.01em] text-ink"
           />
           <Reveal delay={0.1} className="mt-10">
-            <SocialLinks />
+            <SocialLinks channels={["linkedin", "github"]} />
           </Reveal>
           <Reveal className="mt-12 lg:hidden">
             {metaList}
