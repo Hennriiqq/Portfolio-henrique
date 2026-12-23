@@ -119,7 +119,7 @@ const pt: Copy = {
   preloader: { label: "Portfólio — 2026", role: "Desenvolvedor FullStack Júnior" },
   hero: {
     portfolioLabel: "Portfólio — 2026",
-    availability: "Disponível para estágio ou vaga júnior",
+    availability: "",
     role: "Desenvolvedor FullStack Júnior",
     contactCta: "Contato",
     projectsCta: "Projetos",
@@ -133,7 +133,7 @@ const pt: Copy = {
     heading: "Sobre *mim*.",
     // Só fatos confirmados.
     statement:
-      "Tenho 20 anos, moro em Fortaleza e curso o 4º período de *Análise e Desenvolvimento de Sistemas* na UNINASSAU. Estou me especializando em *FullStack* e construindo projetos na prática. Busco minha primeira oportunidade como desenvolvedor júnior ou estagiário, para aprender com um time e contribuir com projetos reais.",
+      "Tenho 20 anos, moro em Fortaleza e curso o 4º período de *Análise e Desenvolvimento de Sistemas* na UNINASSAU. Estou me especializando em *FullStack* e construindo projetos com conhecimentos em JS/TS, React, Next.js, SQL, Node e APIs REST. Experiência prática no desenvolvimento e publicação de aplicações web, utilizando Git/GitHub e metodologias ágeis",
     meta: [
       { label: "Localização", value: "Fortaleza, CE — Brasil" },
       { label: "Idade", value: "20 anos" },

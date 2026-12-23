@@ -44,7 +44,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-[0.8125rem] leading-relaxed text-muted">{t.footer.builtWith}</p>
+          
           <nav aria-label={t.a11y.menu}>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {NAV_SECTIONS.map((item) => (

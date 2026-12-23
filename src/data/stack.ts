@@ -1,7 +1,7 @@
 /**
  * Stack definitiva do Carlos (somente nomes, como ele pediu na pergunta 12):
  * as tecnologias dos projetos e deste portfólio + Next.js, Nest.js e Bootstrap,
- * que ele confirmou como as últimas da lista.
+ * que ele confirmou como as últimas da lista, além de Node.js e MySQL.
  */
 export type StackIconId =
   | "react"
@@ -12,7 +12,9 @@ export type StackIconId =
   | "vercel"
   | "nextjs"
   | "nestjs"
-  | "bootstrap";
+  | "bootstrap"
+  | "nodejs"
+  | "mysql";
 
 export type StackItem = {
   name: string;
@@ -29,4 +31,6 @@ export const stack: StackItem[] = [
   { name: "Next.js", icon: "nextjs" },
   { name: "Nest.js", icon: "nestjs" },
   { name: "Bootstrap", icon: "bootstrap" },
+  { name: "Node.js", icon: "nodejs" },
+  { name: "MySQL", icon: "mysql" },
 ];
