@@ -101,7 +101,7 @@ Copie `.env.example` para `.env` (o arquivo `.env` está no `.gitignore`). Nada 
 │  ├─ icon-192.png            # ícones do manifest (192 e 512 px)
 │  ├─ icon-512.png
 │  ├─ site.webmanifest
-│  ├─ og-image.png            # imagem de prévia 1200×630 (OG/Twitter) — pendente de criação
+│  ├─ og-image.png            # imagem de prévia 1200×630 (OG/Twitter)
 │  └─ robots.txt
 ├─ src/
 │  ├─ components/
@@ -137,7 +137,7 @@ Todo o conteúdo textual e os dados pessoais ficam em `src/data/` — os compone
 | `index.html` | Título, descrição, Open Graph/Twitter padrão (pt-BR) e script que evita flash de tema/idioma. |
 | `public/projects/*.webp` | Prints dos projetos em WebP real (largura 1280 px, ~14–86 KB cada). |
 | `public/portfolio-img-{540,720,1080}.webp` | Retrato do hero em 5:6 nas larguras 540, 720 e 1080 px; `docs/portfolio-img.jpeg` é o original. O preload em `index.html` usa o mesmo `imagesrcset`/`imagesizes` do Hero. |
-| `public/og-image.png` | Imagem de compartilhamento 1200×630 (ainda pendente de criação). |
+| `public/og-image.png` | Imagem de compartilhamento 1200×630 (OG/Twitter): tema escuro, nome em Archivo Black roxo, retrato e cargo. |
 | `public/favicon.ico`, `public/favicon-{16x16,32x32,48x48,96x96}.png`, `public/icon-{192,512}.png` | Favicons com fundo transparente, gerados a partir de `docs/favicon-chl.jpeg` (logo `chl.` roxo). |
 | `public/apple-touch-icon.png` | Ícone 180×180 para iOS, com fundo preto opaco. |
 | `public/site.webmanifest` | Manifest com os ícones de 192 e 512 px (Android/PWA). |
@@ -161,7 +161,7 @@ Todo o conteúdo textual e os dados pessoais ficam em `src/data/` — os compone
 - [x] **Foto para o hero** → retrato 5:6 em WebP responsivo (`public/portfolio-img-{540,720,1080}.webp`, `profile.photoUrl`/`photoSrcSet`), com preload no `index.html`.
 - [ ] **Chave do Web3Forms** → `VITE_WEB3FORMS_KEY` no `.env` (e nas variáveis da Vercel). Sem ela, o formulário mostra o selo “Web3Forms: chave pendente” e o aviso “Formulário em configuração”.
 - [ ] **Domínio / URL pública** → `VITE_SITE_URL` no build de produção.
-- [ ] **Imagem de prévia (OG/Twitter)** → `public/og-image.png` (1200×630), referenciada em `index.html`.
+- [x] **Imagem de prévia (OG/Twitter)** → `public/og-image.png` (1200×630), referenciada em `index.html`.
 - [ ] **Revisão da tradução em inglês** → `en` em `src/data/copy.ts` (tradução feita por mim, pergunta 19).
 - [ ] **Experiências profissionais** (opcional; o briefing autorizou mas nenhuma foi enviada) → `experiences` em `src/data/education.ts`.
 
@@ -249,5 +249,5 @@ O projeto é uma SPA estática (Vite) — não precisa de rewrites nem de servid
 - **ArcGallery** — componente original publicado pela [React Hive](https://reacthive.dev) (arquivo `arc-gallery.tsx`), adaptado para este portfólio conforme descrito acima.
 - **Fonte** — [Archivo Black](https://fonts.google.com/specimen/Archivo+Black), distribuída via [Fontsource](https://fontsource.org) sob a SIL Open Font License.
 - **Ícones** — SVGs inline próprios (`src/components/ui/icons.tsx`).
-- **Prints dos projetos** — capturas reais dos projetos do Carlos, otimizadas em WebP (largura 1280 px); `og-image.png` segue pendente de criação.
+- **Prints dos projetos** — capturas reais dos projetos do Carlos, otimizadas em WebP (largura 1280 px). A `og-image.png` usa a fonte Archivo Black do próprio projeto e o retrato do hero.
 - **Conteúdo e código** — projeto pessoal de Carlos Henrique Leite. Licença ainda não definida.
