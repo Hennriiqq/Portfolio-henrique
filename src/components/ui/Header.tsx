@@ -71,9 +71,15 @@ export function Header() {
         return;
       }
       if (event.key !== "Tab") return;
+      // A barra do topo (logo, idiomas, tema, fechar) continua visível acima do overlay:
+      // entra no ciclo de foco junto com os links do menu, na ordem do DOM.
+      const header = overlay?.closest("header");
       const focusables: HTMLElement[] = [];
-      if (menuButtonRef.current) focusables.push(menuButtonRef.current);
-      overlay?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])").forEach((node) => focusables.push(node));
+      header?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])").forEach((node) => {
+        // Ignora links escondidos (ex.: navegação desktop em display:none), que não recebem foco.
+        if (node.getClientRects().length === 0) return;
+        focusables.push(node);
+      });
       if (focusables.length === 0) return;
       const currentIndex = focusables.indexOf(document.activeElement as HTMLElement);
       const nextIndex = event.shiftKey
@@ -117,7 +123,7 @@ export function Header() {
       )}
     >
       {/* z-50 mantém a barra (logo, idiomas, tema e botão fechar) acima do overlay do menu (z-40). */}
-      <div className="shell relative z-50 flex h-16 items-center justify-between gap-3 md:h-[72px]">
+      <div className="shell relative z-50 flex h-[calc(var(--header-h)+var(--safe-top))] items-center justify-between gap-3 pt-[var(--safe-top)]">
         <a
           href="#inicio"
           onClick={handleNav("inicio")}
@@ -153,7 +159,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
-            className="grid size-11 place-items-center rounded-full border border-line text-ink transition-colors duration-300 hover:border-ink/35 hover:bg-surface lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-line text-ink transition-[color,background-color,border-color,transform] duration-300 hover:border-ink/35 hover:bg-surface active:scale-95 lg:hidden"
           >
             {open ? <CloseIcon className="text-[1.15rem]" /> : <MenuIcon className="text-[1.15rem]" />}
           </button>
@@ -168,13 +174,13 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label={t.a11y.menu}
-            className="fixed inset-0 z-40 flex flex-col bg-paper lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-paper lg:hidden"
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: reduced ? 0 : 0.3, ease: EASE }}
           >
-            <div className="shell flex h-full flex-col justify-between pt-24 pb-8 sm:pt-28">
+            <div className="menu-inner shell flex min-h-full flex-1 flex-col justify-between gap-8 pt-[calc(var(--header-h)+var(--safe-top)+1.5rem)] pb-[max(2rem,var(--safe-bottom))] sm:pt-[calc(var(--header-h)+var(--safe-top)+2rem)]">
               <nav aria-label={t.a11y.menu}>
                 <ul className="flex flex-col">
                   {NAV_SECTIONS.map((item, index) => (
@@ -196,7 +202,7 @@ export function Header() {
                           closeMenu(false);
                           navigate(item.id);
                         }}
-                        className="flex items-baseline gap-4 py-3.5 font-display text-[clamp(2.5rem,10vw,4rem)] leading-[1.05] text-ink"
+                        className="menu-link flex items-baseline gap-4 py-3.5 font-display text-[clamp(2.5rem,10vw,4rem)] leading-[1.05] text-ink"
                       >
                         <span className="eyebrow text-accent">0{index + 1}</span>
                         {t.nav[item.key]}
@@ -206,10 +212,12 @@ export function Header() {
                 </ul>
               </nav>
               <div className="flex flex-col gap-2.5 text-sm text-muted">
-                <p className="flex items-center gap-2.5">
-                  <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-                  {t.hero.availability}
-                </p>
+                {t.hero.availability ? (
+                  <p className="flex items-center gap-2.5">
+                    <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
+                    {t.hero.availability}
+                  </p>
+                ) : null}
                 <p>
                   {profile.name} — {t.hero.role}
                 </p>

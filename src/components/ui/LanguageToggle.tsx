@@ -27,7 +27,7 @@ export function LanguageToggle() {
             aria-pressed={active}
             onClick={() => setLocale(item.code)}
             className={cn(
-              "rounded-full px-2.5 py-2 text-[0.6875rem] leading-none font-semibold tracking-[0.14em] uppercase transition-colors duration-300",
+              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 text-[0.6875rem] leading-none font-semibold tracking-[0.14em] uppercase transition-[color,background-color,transform] duration-300 active:scale-95",
               active ? "bg-ink text-paper" : "text-muted hover:text-ink",
             )}
           >

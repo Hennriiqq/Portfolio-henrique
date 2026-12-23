@@ -22,7 +22,7 @@ function SectionTitle({ t, className }: { t: Copy; className?: string }) {
       </div>
       <h2
         id="projetos-titulo"
-        className="mt-4 font-display text-[clamp(2.25rem,5.8vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink"
+        className="mt-4 font-display text-[clamp(2.25rem,10.5vw,2.75rem)] leading-[0.95] tracking-[-0.02em] text-ink md:text-[clamp(2.25rem,5.8vw,4.5rem)]"
       >
         {renderMarkup(t.projects.heading)}
       </h2>
@@ -96,7 +96,7 @@ export function Projects() {
       id="projetos"
       tabIndex={-1}
       aria-labelledby="projetos-titulo"
-      className="relative scroll-mt-20 border-t border-line outline-none"
+      className="relative scroll-mt-[calc(5rem+var(--safe-top))] border-t border-line outline-none"
     >
       <div ref={sentinelRef} aria-hidden="true" className="absolute top-0 left-0 h-px w-px" />
 

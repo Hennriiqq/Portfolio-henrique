@@ -42,7 +42,7 @@ function ChannelRow({
   children: ReactNode;
 }) {
   return (
-    <li className="flex flex-col gap-3 border-t border-line py-5 last:border-b sm:flex-row sm:items-center sm:gap-5">
+    <li className="flex flex-col gap-3 border-t border-line py-3 last:border-b sm:flex-row sm:items-center sm:gap-5 sm:py-4">
       {/* Ícone no lugar do nome do canal; o texto fica só para leitores de tela. */}
       <span className="flex shrink-0 items-center">
         <span
@@ -92,7 +92,7 @@ function EmailChannel({ t }: { t: Copy }) {
     <ChannelRow label={t.contact.channels.email} icon={<MailIcon className="text-[1.2rem]" />}>
       <a
         href={`mailto:${email}`}
-        className="min-w-0 text-[1.0625rem] font-medium break-all text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-accent"
+        className="inline-flex min-h-11 min-w-0 items-center py-2 text-[1.0625rem] font-medium break-all text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-accent"
       >
         {email}
       </a>
@@ -103,7 +103,7 @@ function EmailChannel({ t }: { t: Copy }) {
         aria-label={`${copyLabel} — ${email}`}
         title={copyLabel}
         className={cn(
-          "inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[0.75rem] leading-none font-semibold tracking-[0.04em] transition-colors duration-300",
+          "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[0.75rem] leading-none font-semibold tracking-[0.04em] transition-[color,background-color,border-color,transform] duration-300 active:scale-95",
           copy === "copied"
             ? "border-accent bg-accent text-accent-ink"
             : copy === "error"
@@ -137,7 +137,7 @@ function SocialChannel({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-2 text-[1.0625rem] font-medium text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-accent"
+        className="group inline-flex min-h-11 items-center gap-2 py-2 text-[1.0625rem] font-medium text-ink underline decoration-line decoration-1 underline-offset-[6px] transition-colors duration-300 hover:decoration-accent"
       >
         <span className="break-all">{host}</span>
         <ArrowUpRight className="shrink-0 text-[1.05rem] text-muted transition-[transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
@@ -180,8 +180,9 @@ function hostOf(url: string): string {
   }
 }
 
+// min-h-11: alvo de toque ≥ 44 px; 17 px (≥ 16 px) evita o zoom automático do iOS ao focar o campo.
 const fieldBase =
-  "w-full appearance-none rounded-none border-0 border-b border-line bg-transparent pt-1 pb-3 text-[1.0625rem] leading-snug text-ink transition-[border-color,box-shadow] duration-300 placeholder:text-muted/70 focus:border-accent focus:shadow-[inset_0_-2px_0_0_var(--accent)] focus-visible:outline-none aria-[invalid=true]:border-accent";
+  "min-h-11 w-full appearance-none rounded-none border-0 border-b border-line bg-transparent pt-1 pb-3 text-[1.0625rem] leading-snug text-ink transition-[border-color,box-shadow] duration-300 placeholder:text-muted/70 focus:border-accent focus:shadow-[inset_0_-2px_0_0_var(--accent)] focus-visible:outline-none aria-[invalid=true]:border-accent";
 
 function FieldError({ id, children }: { id: string; children: ReactNode }) {
   if (!children) return null;
@@ -348,6 +349,9 @@ function ContactForm({ t }: { t: Copy }) {
             name="name"
             type="text"
             autoComplete="name"
+            autoCapitalize="words"
+            autoCorrect="off"
+            enterKeyHint="next"
             placeholder={t.contact.form.name.placeholder}
             value={values.name}
             onChange={handleChange("name")}
@@ -370,6 +374,10 @@ function ContactForm({ t }: { t: Copy }) {
             type="email"
             inputMode="email"
             autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            enterKeyHint="next"
             placeholder={t.contact.form.email.placeholder}
             value={values.email}
             onChange={handleChange("email")}
@@ -390,6 +398,7 @@ function ContactForm({ t }: { t: Copy }) {
             id="contato-mensagem"
             name="message"
             rows={5}
+            autoCapitalize="sentences"
             placeholder={t.contact.form.message.placeholder}
             value={values.message}
             onChange={handleChange("message")}
@@ -465,7 +474,7 @@ export function Contact() {
       id="contato"
       tabIndex={-1}
       aria-labelledby="contato-titulo"
-      className="scroll-mt-20 border-t border-line bg-surface/40 outline-none"
+      className="scroll-mt-[calc(5rem+var(--safe-top))] border-t border-line bg-surface/40 outline-none"
     >
       <div className="shell py-24 md:py-32 lg:py-40">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
@@ -476,7 +485,7 @@ export function Contact() {
             <Reveal delay={0.05}>
               <h2
                 id="contato-titulo"
-                className="mt-6 font-display text-[clamp(2.75rem,5.6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink"
+                className="mt-6 font-display text-[clamp(2.25rem,11.3vw,2.75rem)] leading-[0.95] tracking-[-0.02em] text-ink md:text-[clamp(2.75rem,5.6vw,4.5rem)]"
               >
                 {renderMarkup(t.contact.heading)}
               </h2>
@@ -489,7 +498,7 @@ export function Contact() {
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
           {/* Canais diretos */}
-          <Reveal className="lg:col-span-5">
+          <Reveal className="min-w-0 lg:col-span-5">
             <ul aria-label={t.contact.label}>
               <EmailChannel t={t} />
               <SocialChannel
@@ -510,7 +519,7 @@ export function Contact() {
           </Reveal>
 
           {/* Formulário */}
-          <Reveal delay={0.08} className="lg:col-span-7">
+          <Reveal delay={0.08} className="min-w-0 lg:col-span-7">
             <div className="rounded-[20px] border border-line bg-surface p-6 sm:p-9">
               <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
                 <h3 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-none tracking-[-0.015em] text-ink">

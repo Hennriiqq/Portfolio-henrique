@@ -50,7 +50,7 @@ export function Preloader({ onReveal, onFinish }: { onReveal: () => void; onFini
       transition={{ duration: EXIT_MS / 1000, ease: [0.76, 0, 0.24, 1] }}
       aria-hidden="true"
     >
-      <div className="shell flex flex-1 flex-col justify-between py-6 md:py-8">
+      <div className="shell flex flex-1 flex-col justify-between pt-[max(1.5rem,var(--safe-top))] pb-[max(1.5rem,var(--safe-bottom))] md:pt-8 md:pb-8">
         <div className="eyebrow flex items-center justify-between gap-4 text-muted">
           <span className="flex items-center gap-3 text-ink">
             chl<span className="text-accent">.</span>

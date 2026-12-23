@@ -21,6 +21,7 @@ export type Copy = {
     languageLabel: string;
     backToTop: string;
     external: string;
+    scrollToAbout: string;
   };
   preloader: { label: string; role: string };
   hero: {
@@ -115,6 +116,7 @@ const pt: Copy = {
     languageLabel: "Idioma",
     backToTop: "Voltar ao topo",
     external: "abre em nova aba",
+    scrollToAbout: "Ir para a seção Sobre",
   },
   preloader: { label: "Portfólio — 2026", role: "Desenvolvedor FullStack Júnior" },
   hero: {
@@ -233,6 +235,7 @@ const en: Copy = {
     languageLabel: "Language",
     backToTop: "Back to top",
     external: "opens in a new tab",
+    scrollToAbout: "Go to the About section",
   },
   preloader: { label: "Portfolio — 2026", role: "Junior FullStack Developer" },
   hero: {

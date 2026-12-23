@@ -38,17 +38,27 @@ export function SmoothScrollProvider({ children, reduced, paused = false }: Prov
       lenis.destroy();
       lenisRef.current = null;
       document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
     };
   }, [reduced]);
 
-  const setLocked = useCallback((locked: boolean) => {
-    const lenis = lenisRef.current;
-    if (lenis) {
-      if (locked) lenis.stop();
-      else lenis.start();
-    }
+  // Trava html e body: só html.style.overflow não segura o scroll de fundo no iOS Safari.
+  const applyLock = useCallback((locked: boolean) => {
     document.documentElement.style.overflow = locked ? "hidden" : "";
+    document.body.style.overflow = locked ? "hidden" : "";
   }, []);
+
+  const setLocked = useCallback(
+    (locked: boolean) => {
+      const lenis = lenisRef.current;
+      if (lenis) {
+        if (locked) lenis.stop();
+        else lenis.start();
+      }
+      applyLock(locked);
+    },
+    [applyLock],
+  );
 
   // Pausa/retoma junto com o preloader (e garante que o scroll volte ao normal se o Lenis for desligado).
   useEffect(() => {
@@ -70,13 +80,13 @@ export function SmoothScrollProvider({ children, reduced, paused = false }: Prov
       if (lenis && lenis.isStopped) {
         // Ex.: clique num link do menu mobile com o scroll travado — destrava e rola.
         lenis.start();
-        document.documentElement.style.overflow = "";
+        applyLock(false);
         lenis.scrollTo(target, { duration: 1.35 });
         return;
       }
       target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     },
-    [reduced],
+    [reduced, applyLock],
   );
 
   const value = useMemo<SmoothScrollValue>(() => ({ scrollToId, setLocked }), [scrollToId, setLocked]);

@@ -12,14 +12,14 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line">
-      <div className="shell flex flex-col gap-8 py-10 md:py-12">
+      <div className="shell flex flex-col gap-8 pt-10 pb-[max(2.5rem,var(--safe-bottom))] md:pt-12 md:pb-[max(3rem,var(--safe-bottom))]">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <button
               type="button"
               onClick={() => scrollToId("inicio")}
               aria-label={`${t.a11y.backToTop} — ${t.nav.home}`}
-              className="inline-flex items-center"
+              className="inline-flex items-center rounded-full transition-transform duration-200 active:scale-95"
             >
               <img src="/icon-192.png" alt="" width={192} height={192} className="size-14" />
             </button>
@@ -31,7 +31,7 @@ export function Footer() {
           <button
             type="button"
             onClick={() => scrollToId("inicio")}
-            className="group eyebrow inline-flex w-fit items-center gap-2.5 text-muted transition-colors duration-300 hover:text-ink"
+            className="group eyebrow inline-flex min-h-11 w-fit items-center gap-2.5 text-muted transition-colors duration-300 hover:text-ink active:text-ink"
           >
             <span
               aria-hidden="true"
@@ -46,7 +46,7 @@ export function Footer() {
         <div className="flex flex-col gap-4 border-t border-line pt-6 md:flex-row md:items-center md:justify-between">
           
           <nav aria-label={t.a11y.menu}>
-            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <ul className="flex flex-wrap items-center gap-x-2">
               {NAV_SECTIONS.map((item) => (
                 <li key={item.id}>
                   <a
@@ -55,7 +55,7 @@ export function Footer() {
                       event.preventDefault();
                       scrollToId(item.id);
                     }}
-                    className="text-[0.8125rem] text-muted underline-offset-4 transition-colors duration-300 hover:text-ink hover:underline"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center px-1.5 text-[0.8125rem] text-muted underline-offset-4 transition-colors duration-300 hover:text-ink hover:underline active:text-ink"
                   >
                     {t.nav[item.key]}
                   </a>

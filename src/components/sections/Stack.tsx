@@ -80,7 +80,7 @@ export function Stack() {
       id="stack"
       tabIndex={-1}
       aria-labelledby="stack-titulo"
-      className="scroll-mt-20 border-t border-line outline-none"
+      className="scroll-mt-[calc(5rem+var(--safe-top))] border-t border-line outline-none"
     >
       <div className="shell py-24 md:py-32 lg:py-40">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -91,7 +91,7 @@ export function Stack() {
             <Reveal delay={0.05}>
               <h2
                 id="stack-titulo"
-                className="mt-6 font-display text-[clamp(2.75rem,5.6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink"
+                className="mt-6 font-display text-[clamp(2.25rem,11.3vw,2.75rem)] leading-[0.95] tracking-[-0.02em] text-ink md:text-[clamp(2.75rem,5.6vw,4.5rem)]"
               >
                 {renderMarkup(t.stack.heading)}
               </h2>

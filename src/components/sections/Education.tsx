@@ -22,7 +22,7 @@ export function Education() {
       id="formacao"
       tabIndex={-1}
       aria-labelledby="formacao-titulo"
-      className="scroll-mt-20 border-t border-line outline-none"
+      className="scroll-mt-[calc(5rem+var(--safe-top))] border-t border-line outline-none"
     >
       <div className="shell py-24 md:py-32 lg:py-40">
         <Reveal>
@@ -31,17 +31,18 @@ export function Education() {
         <Reveal delay={0.05}>
           <h2
             id="formacao-titulo"
-            className="mt-6 font-display text-[clamp(2.75rem,5.6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink"
+            className="mt-6 font-display text-[clamp(2.25rem,11.3vw,2.75rem)] leading-[0.95] tracking-[-0.02em] text-ink md:text-[clamp(2.75rem,5.6vw,4.5rem)]"
           >
             {renderMarkup(t.education.heading)}
           </h2>
         </Reveal>
 
         <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-7">
+          <Reveal className="min-w-0 lg:col-span-7">
             <article className="h-full rounded-[20px] border border-line bg-surface/60 p-6 sm:p-9">
               <p className="eyebrow text-muted">{t.education.labels.institution}</p>
-              <p className="mt-3 font-display text-[clamp(2.75rem,5vw,4.25rem)] leading-none tracking-[-0.02em] text-ink">
+              {/* 9 letras largas em Archivo Black: o vw acompanha telas estreitas (320–430 px) sem estourar o card. */}
+              <p className="mt-3 font-display text-[clamp(1.95rem,9vw,2.75rem)] leading-none tracking-[-0.02em] text-ink md:text-[clamp(2.75rem,5vw,4.25rem)]">
                 {education.institution}
               </p>
               <dl className="mt-8">
@@ -60,7 +61,7 @@ export function Education() {
             </article>
           </Reveal>
 
-          <Reveal delay={0.08} className="flex flex-col justify-between gap-10 lg:col-span-5">
+          <Reveal delay={0.08} className="flex min-w-0 flex-col justify-between gap-10 lg:col-span-5">
             <div>
               <p className="eyebrow flex items-center gap-3 text-muted">
                 <span aria-hidden="true" className="h-px w-7 bg-accent" />

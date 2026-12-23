@@ -23,6 +23,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
+    // Acompanha a cor da barra do navegador no celular (claro/escuro).
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", theme === "dark" ? "#141312" : "#F4F1EB");
     try {
       localStorage.setItem(SITE.storageKeys.theme, theme);
     } catch {

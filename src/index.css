@@ -14,7 +14,20 @@
   --accent-ink: #f0a000;
   /* Nome gigante do hero atrás do retrato: roxo aprofundado no claro para passar de 3:1 no paper. */
   --name: color-mix(in srgb, var(--accent) 78%, var(--accent-ink) 22%);
+  /* Áreas seguras do aparelho (notch,Dynamic Island, barra de gestos) — 0 quando não há. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  /* Altura da barra fixa (sem a área segura do topo); o hero e o menu mobile usam o mesmo valor. */
+  --header-h: 4rem;
   color-scheme: light;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --header-h: 72px;
+  }
 }
 
 [data-theme="dark"] {
@@ -57,9 +70,11 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     background-color: var(--paper);
+    /* Remove o retângulo cinza que o navegador pinta ao tocar em links/botões. */
+    -webkit-tap-highlight-color: transparent;
     /* Archivo Black tem apenas o peso 400 — pesos maiores viram negrito sintético (borrado). */
     font-synthesis-weight: none;
-    /* O deslocamento das âncoras vem de scroll-mt-20 nas seções (80 px = cabeçalho de 72 px + respiro). */
+    /* O deslocamento das âncoras vem de scroll-mt-[calc(5rem+env(safe-area-inset-top))] nas seções. */
   }
 
   body {
@@ -108,14 +123,33 @@
     font: inherit;
     color: inherit;
   }
+
+  /* Base de toque: sem atraso de 300 ms/duplo-toque em controles, e sem seleção acidental de texto
+     ao segurar/tocar rápido num botão (textos de leitura continuam selecionáveis). */
+  a,
+  button,
+  [role="button"],
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
 }
 
-/* Largura e respiro horizontais padrão do site. */
+/* Largura e respiro horizontais padrão do site (respeitando notch em paisagem via safe-area). */
 @utility shell {
+  --shell-pad: clamp(1.25rem, 4.2vw, 3.75rem);
   width: 100%;
   max-width: 1480px;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4.2vw, 3.75rem);
+  padding-left: max(var(--shell-pad), var(--safe-left));
+  padding-right: max(var(--shell-pad), var(--safe-right));
 }
 
 /* Rótulo micro em caixa alta (índices de seção, metadados). */
@@ -314,6 +348,60 @@
 
   #inicio .hero-bar > div {
     row-gap: 0.5rem;
+  }
+}
+
+/* Celulares em paisagem (ex.: 844×390, 667×375): altura muito baixa. Encolhe o nome, o retrato
+   e os respiros para o palco, as redes e a barra de CTAs caberem na primeira tela. */
+@media (orientation: landscape) and (max-height: 480px) {
+  #hero-nome {
+    font-size: min(11vw, 20vh);
+  }
+
+  #inicio > .shell {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  #inicio .hero-stage {
+    padding-block: 0;
+  }
+
+  #inicio .hero-stage figure {
+    width: min(calc(12vw + 3.5rem), 24vh);
+  }
+
+  #inicio .hero-chip {
+    margin-top: 0.375rem;
+    padding-block: 0.4rem;
+  }
+
+  #inicio .hero-social {
+    margin-top: 0.375rem;
+  }
+
+  #inicio .hero-bar {
+    margin-top: 0.375rem;
+    padding-top: 0.375rem;
+  }
+}
+
+/* Menu mobile: rolagem própria quando a tela é mais baixa que os links (paisagem / aparelhos pequenos). */
+#mobile-menu {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-height: 520px) {
+  #mobile-menu .menu-inner {
+    padding-top: calc(var(--header-h) + var(--safe-top) + 0.5rem);
+    padding-bottom: max(1rem, var(--safe-bottom));
+    gap: 1rem;
+  }
+
+  #mobile-menu .menu-link {
+    padding-block: 0.4rem;
+    font-size: clamp(1.5rem, 8.5vh, 2.5rem);
   }
 }
 

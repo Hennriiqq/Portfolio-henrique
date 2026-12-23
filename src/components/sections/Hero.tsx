@@ -85,7 +85,7 @@ export function Hero({ ready }: { ready: boolean }) {
       aria-labelledby="hero-nome"
       onPointerMove={handlePointerMove}
       onPointerLeave={resetParallax}
-      className="relative flex min-h-svh flex-col overflow-hidden pt-16 outline-none md:pt-[72px]"
+      className="relative flex min-h-svh flex-col overflow-hidden pt-[calc(var(--header-h)+var(--safe-top))] outline-none"
     >
       <div className="shell flex flex-1 flex-col pt-5 pb-5 sm:pt-6 md:pb-4">
         {/* Metadados do topo */}
@@ -227,7 +227,8 @@ export function Hero({ ready }: { ready: boolean }) {
               <button
                 type="button"
                 onClick={() => scrollToId("sobre")}
-                className="group flex flex-col items-center gap-2 rounded-full text-center"
+                aria-label={t.a11y.scrollToAbout}
+                className="group flex min-h-11 min-w-11 flex-col items-center justify-center gap-2 rounded-full text-center active:scale-95"
               >
                 <span
                   aria-hidden="true"

@@ -6,7 +6,7 @@ type ButtonVariant = "solid" | "outline" | "accent" | "icon" | "text";
 /** Classes compartilhadas por botões e links com aparência de botão. */
 export function buttonClasses(variant: ButtonVariant = "solid", className?: string): string {
   const base =
-    "group/btn relative inline-flex items-center justify-center gap-2.5 rounded-full text-[0.9375rem] leading-none font-medium tracking-[-0.01em] transition-[background-color,color,border-color,opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] disabled:cursor-not-allowed disabled:opacity-45";
+    "group/btn relative inline-flex min-h-11 items-center justify-center gap-2.5 rounded-full text-[0.9375rem] leading-none font-medium tracking-[-0.01em] transition-[background-color,color,border-color,opacity,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] active:duration-100 disabled:cursor-not-allowed disabled:opacity-45";
   const variants: Record<ButtonVariant, string> = {
     solid: "bg-ink px-6 py-3.5 text-paper hover:bg-accent hover:text-accent-ink",
     outline: "border border-ink/25 px-6 py-3.5 text-ink hover:border-ink hover:bg-ink hover:text-paper",

@@ -30,7 +30,7 @@ export function About() {
       id="sobre"
       tabIndex={-1}
       aria-labelledby="sobre-titulo"
-      className="scroll-mt-20 border-t border-line outline-none"
+      className="scroll-mt-[calc(5rem+var(--safe-top))] border-t border-line outline-none"
     >
       <div className="shell grid gap-12 py-24 md:py-32 lg:grid-cols-12 lg:gap-10 lg:py-40">
         <div className="lg:col-span-4">
@@ -40,7 +40,7 @@ export function About() {
           <Reveal delay={0.05}>
             <h2
               id="sobre-titulo"
-              className="mt-6 font-display text-[clamp(2.75rem,5.6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] text-ink"
+              className="mt-6 font-display text-[clamp(2.25rem,11.3vw,2.75rem)] leading-[0.95] tracking-[-0.02em] text-ink md:text-[clamp(2.75rem,5.6vw,4.5rem)]"
             >
               {renderMarkup(t.about.heading)}
             </h2>

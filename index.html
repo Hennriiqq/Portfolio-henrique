@@ -2,7 +2,9 @@
 <html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- viewport-fit=cover + safe-area no CSS: o conteúdo não fica sob o notch/status bar no celular.
+         interactive-widget=resizes-content: no Android, o teclado do formulário encolhe o layout em vez de cobrir os campos. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
 
     <title>Carlos Henrique Leite — Desenvolvedor FullStack Júnior</title>
     <meta
@@ -12,8 +14,8 @@
     <meta name="author" content="Carlos Henrique Leite" />
     <meta name="robots" content="index, follow" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F4F1EB" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)" />
+    <!-- Cor da barra do navegador sincronizada com o tema salvo (claro/escuro) pelo script abaixo e pelo ThemeProvider. -->
+    <meta name="theme-color" content="#F4F1EB" />
 
     <link rel="canonical" href="%SITE_URL%/" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -66,7 +68,10 @@
       (function () {
         try {
           var theme = localStorage.getItem("chl-theme");
-          document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+          var dark = theme === "dark";
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+          var themeColor = document.querySelector('meta[name="theme-color"]');
+          if (themeColor) themeColor.setAttribute("content", dark ? "#141312" : "#F4F1EB");
           var locale = localStorage.getItem("chl-locale");
           if (locale === "en") document.documentElement.setAttribute("lang", "en");
         } catch (e) {
