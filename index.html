@@ -14,7 +14,7 @@
     <meta name="author" content="Carlos Henrique Leite" />
     <meta name="robots" content="index, follow" />
     <meta name="color-scheme" content="light dark" />
-    <!-- Cor da barra do navegador sincronizada com o tema salvo (claro/escuro) pelo script abaixo e pelo ThemeProvider. -->
+    <!-- Cor da barra do navegador sincronizada com o tema ativo (claro/escuro) pelo script abaixo e pelo ThemeProvider. -->
     <meta name="theme-color" content="#F4F1EB" />
 
     <link rel="canonical" href="%SITE_URL%/" />
@@ -64,19 +64,25 @@
     <meta name="twitter:image:alt" content="Carlos Henrique Leite — Desenvolvedor FullStack Júnior. Portfólio." />
 
     <script>
-      // Evita flash de tema/idioma antes do React montar. Padrão: claro suave + pt-BR.
+      // Evita flash de tema/idioma antes do React montar.
+      // Tema: escolha salva pelo botão (claro/escuro) ou, sem escolha, o tema do sistema operacional.
+      // Idioma padrão: pt-BR.
       (function () {
+        var dark = false;
         try {
-          var theme = localStorage.getItem("chl-theme");
-          var dark = theme === "dark";
-          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-          var themeColor = document.querySelector('meta[name="theme-color"]');
-          if (themeColor) themeColor.setAttribute("content", dark ? "#141312" : "#F4F1EB");
+          dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {}
+        try {
+          var theme = localStorage.getItem("chl-theme-v2");
+          if (theme === "dark" || theme === "light") dark = theme === "dark";
           var locale = localStorage.getItem("chl-locale");
           if (locale === "en") document.documentElement.setAttribute("lang", "en");
         } catch (e) {
-          /* armazenamento indisponível: mantém os padrões */
+          /* armazenamento indisponível: vale o tema do sistema nesta sessão */
         }
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        var themeColor = document.querySelector('meta[name="theme-color"]');
+        if (themeColor) themeColor.setAttribute("content", dark ? "#141312" : "#F4F1EB");
       })();
     </script>
   </head>

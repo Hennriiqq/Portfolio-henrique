@@ -1,6 +1,8 @@
 /** Configuração neutra do site (não muda com o idioma). */
 export const SITE = {
-  storageKeys: { theme: "chl-theme", locale: "chl-locale" },
+  // chl-theme-v2: só guarda escolha explícita do usuário; sem ela, o tema segue o sistema operacional.
+  // (A chave antiga "chl-theme" era gravada sempre e por isso não serve para distinguir escolha de padrão.)
+  storageKeys: { theme: "chl-theme-v2", locale: "chl-locale" },
   sections: ["inicio", "sobre", "projetos", "stack", "formacao", "contato"] as const,
 } as const;
 
