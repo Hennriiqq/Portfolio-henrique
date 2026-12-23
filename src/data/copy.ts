@@ -177,7 +177,7 @@ const pt: Copy = {
   contact: {
     index: "05",
     label: "Contato",
-    heading: "Vamos *conversar*?",
+    heading: "quer fazer *Networking*?",
     lede: "",
     channels: { email: "E-mail", github: "GitHub", linkedin: "LinkedIn" },
     copyButton: "Copiar",
