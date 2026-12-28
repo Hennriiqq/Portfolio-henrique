@@ -36,6 +36,8 @@ Portfólio pessoal **Carlos Henrique**, desenvolvedor FullStack júnior em forma
 - **Estados:** `idle` → `submitting` (botão desabilitado com “Enviando…” e indicador giratório) → `success` (confirmação com `role="status"`, foco movido para ela e botão “Enviar outra mensagem”) ou `error` (aviso com `role="alert"` e botão “Tentar novamente”). Sem chave configurada → aviso “Formulário em configuração” e selo no topo do card.
 - **Privacidade:** os dados vão direto para o Web3Forms (processador do formulário) e são usados apenas para responder ao contato.
 
+![Prévia do portfólio — tema claro, hero](docs/Web3forms-dark.png)
+
 Para ativar: crie uma access key em [web3forms.com](https://web3forms.com) usando o e-mail que deve receber as mensagens e coloque o valor em `VITE_WEB3FORMS_KEY`.
 
 ---
