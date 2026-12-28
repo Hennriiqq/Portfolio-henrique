@@ -11,7 +11,7 @@
   --muted: #6f6b64;
   --line: #ded9cf;
   --accent: #b765e7;
-  --accent-ink: #f0a000;
+  --accent-ink: #ae00ff;
   /* Nome gigante do hero atrás do retrato: roxo aprofundado no claro para passar de 3:1 no paper. */
   --name: color-mix(in srgb, var(--accent) 78%, var(--accent-ink) 22%);
   /* Áreas seguras do aparelho (notch,Dynamic Island, barra de gestos) — 0 quando não há. */
