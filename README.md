@@ -60,6 +60,8 @@ O componente original `ArcGallery` (React Hive / reacthive.dev) foi trazido para
 
 A seção Stack parte da referência `integration-hero` (`IntegrationHero`), componente do [21st.dev](https://21st.dev), e foi adaptada ao portfólio:
 
+![Tela das Stacks](docs/Stacks-dark.png)
+
 1. **Conteúdo real:** as logos genéricas de integrações (imagens PNG no CDN do 21st.dev) viraram as 11 tecnologias de `src/data/stack.ts` — React, TypeScript, JavaScript, Vite, Tailwind CSS, Vercel, Next.js, Nest.js, Bootstrap, Node.js e MySQL — só nomes e ícones, sem níveis ou porcentagens.
 2. **Sem o bloco hero da referência:** badge, título, parágrafo, botão “Get started”, fundo quadriculado e as cores fixas branco/preto saíram; a seção usa o cabeçalho do site (“Minhas *stacks*.”), o rótulo `03 — Stack`, os tokens de tema (`paper`, `ink`, `muted`, `line`, `accent`) e o mesmo `shell` das outras seções.
 3. **Duas faixas em sentidos opostos:** a primeira corre para a esquerda e a segunda para a direita, começando na metade da lista para os trilhos não ficarem alinhados; cada faixa é duplicada (`[...half, ...half]`) e os `@keyframes` (`chl-marquee-left`/`chl-marquee-right`, em `src/index.css`) vão de `0` a `-50%` para o laço fechar sem emenda. A duração é calculada pela largura do trilho (~42 px/s), então a velocidade não muda com o tamanho da lista, e a segunda faixa é ~12% mais lenta.
