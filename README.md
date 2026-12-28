@@ -4,11 +4,11 @@ Portfólio pessoal de **Carlos Henrique Leite**, desenvolvedor FullStack júnior
 
 > **Status:** pronto para publicar. **Ainda não há deploy** (veja [Deploy na Vercel](#deploy-na-vercel)).
 
-![Prévia do portfólio — tema claro, hero](docs/preview.png)
+![Prévia do portfólio — tema claro, hero](docs/Hero-light.png)
 
 | Tema escuro | Projetos (WebGL) |
 | --- | --- |
-| ![Hero no tema escuro](docs/preview-dark.png) | ![Seção de projetos no tema escuro](docs/projects-dark.png) |
+| ![Hero no tema escuro](docs/Hero-dark.png) | ![Seção de projetos no tema escuro](docs/Projects-dark.png) |
 
 ---
 
