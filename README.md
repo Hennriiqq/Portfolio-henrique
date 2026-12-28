@@ -46,13 +46,13 @@ Para ativar: crie uma access key em [web3forms.com](https://web3forms.com) usand
 
 O componente original `ArcGallery` (React Hive / reacthive.dev) foi trazido para `src/components/ui/arc-gallery.tsx` e adaptado:
 
-1. **Scroll vertical nunca travado:** o handler de roda só intercepta gestos horizontais (`deltaX` dominante ou `Shift` + roda), com `preventDefault` + `stopPropagation` para o Lenis não rolar a página junto; a roda vertical passa direto para a página.
-2. **Fallback acessível:** `onUnsupported` avisa a seção em caso de WebGL2 ausente ou perda de contexto, e a seção troca para a grade; com `prefers-reduced-motion` o canvas nem é montado.
-3. **Cores e textos do site:** `accent`, `ink` e textos acessíveis vêm das props e do idioma ativo (tema claro/escuro em hex/rgba, já que o canvas não lê variáveis CSS).
-4. **Acessibilidade:** `role="group"`, `aria-roledescription`, dica `sr-only`, lista `sr-only` com faixa visível ao foco, navegação por setas e foco que gira a fita.
-5. **Toque:** arrasto com um dedo com `setPointerCapture`; cliques abrem links em nova aba (`window.open` com `noopener,noreferrer`).
-6. **Lazy loading:** `React.lazy(() => import(...))` em `Projects.tsx`, acionado quando a seção se aproxima da viewport (`IntersectionObserver` com margem). O fallback do `Suspense` é um palco provisório de `100svh` (mesma altura do carrossel, com texto de status) — a grade acessível só é usada sem WebGL2, com perda de contexto ou com `prefers-reduced-motion`.
-7. **Robustez:** título longo encolhe para caber no painel, imagens com erro não deixam o painel em branco, e a limpeza de efeitos tolera o duplo mount do `StrictMode`.
+- **Scroll vertical nunca travado:** o handler de roda só intercepta gestos horizontais (`deltaX` dominante ou `Shift` + roda), com `preventDefault` + `stopPropagation` para o Lenis não rolar a página junto; a roda vertical passa direto para a página.
+- **Fallback acessível:** `onUnsupported` avisa a seção em caso de WebGL2 ausente ou perda de contexto, e a seção troca para a grade; com `prefers-reduced-motion` o canvas nem é montado.
+- **Cores e textos do site:** `accent`, `ink` e textos acessíveis vêm das props e do idioma ativo (tema claro/escuro em hex/rgba, já que o canvas não lê variáveis CSS).
+- **Acessibilidade:** `role="group"`, `aria-roledescription`, dica `sr-only`, lista `sr-only` com faixa visível ao foco, navegação por setas e foco que gira a fita.
+- **Toque:** arrasto com um dedo com `setPointerCapture`; cliques abrem links em nova aba (`window.open` com `noopener,noreferrer`).
+- **Lazy loading:** `React.lazy(() => import(...))` em `Projects.tsx`, acionado quando a seção se aproxima da viewport (`IntersectionObserver` com margem). O fallback do `Suspense` é um palco provisório de `100svh` (mesma altura do carrossel, com texto de status) — a grade acessível só é usada sem WebGL2, com perda de contexto ou com `prefers-reduced-motion`.
+- **Robustez:** título longo encolhe para caber no painel, imagens com erro não deixam o painel em branco, e a limpeza de efeitos tolera o duplo mount do `StrictMode`.
 
 ---
 
@@ -62,13 +62,18 @@ A seção Stack parte da referência `integration-hero` (`IntegrationHero`), com
 
 ![Tela das Stacks](docs/Stacks-dark.png)
 
-1. **Conteúdo real:** as logos genéricas de integrações (imagens PNG no CDN do 21st.dev) viraram as 11 tecnologias de `src/data/stack.ts` — React, TypeScript, JavaScript, Vite, Tailwind CSS, Vercel, Next.js, Nest.js, Bootstrap, Node.js e MySQL — só nomes e ícones, sem níveis ou porcentagens.
-2. **Sem o bloco hero da referência:** badge, título, parágrafo, botão “Get started”, fundo quadriculado e as cores fixas branco/preto saíram; a seção usa o cabeçalho do site (“Minhas *stacks*.”), o rótulo `03 — Stack`, os tokens de tema (`paper`, `ink`, `muted`, `line`, `accent`) e o mesmo `shell` das outras seções.
-3. **Duas faixas em sentidos opostos:** a primeira corre para a esquerda e a segunda para a direita, começando na metade da lista para os trilhos não ficarem alinhados; cada faixa é duplicada (`[...half, ...half]`) e os `@keyframes` (`chl-marquee-left`/`chl-marquee-right`, em `src/index.css`) vão de `0` a `-50%` para o laço fechar sem emenda. A duração é calculada pela largura do trilho (~42 px/s), então a velocidade não muda com o tamanho da lista, e a segunda faixa é ~12% mais lenta.
-4. **Animações em CSS puro:** a referência usava `<style jsx>` e um projeto Next.js; aqui o `styled-jsx` não existe no Vite, então os keyframes e o `.stack-marquee-track` vivem no CSS global. Em dispositivos com hover, as faixas pausam ao passar o mouse (`.stack-marquee:hover .stack-marquee-track`) para dar tempo de ler o nome.
-5. **Ícones inline e contraste nos dois temas:** as logos coloridas ficam em `src/components/ui/stack-icons.tsx` (SVGs dos conjuntos Logos do Iconify e Simple Icons, embutidos sem requisição externa), cada uma dentro de um círculo de fundo claro fixo (`bg-tile`) que segura o contraste no tema escuro; no hover o círculo sobe de leve, a borda fica `accent` e o nome acende.
-6. **Acessibilidade e movimento reduzido:** as faixas animadas são `aria-hidden="true"` e a lista acessível (`ul` `sr-only` com os nomes) fica logo abaixo; com `prefers-reduced-motion`, o marquee não é montado e a seção vira uma grade estática (`3`/`6` colunas) com os mesmos tiles.
-7. **Carregamento sob demanda:** as duas faixas (tiles + SVGs) só são montadas quando a seção chega a 600 px da viewport (`useInViewOnce`), com altura mínima reservada para não gerar layout shift; os gradientes de fade nas bordas usam `paper` → transparente.
+- **Conteúdo próprio:** as logos de integrações viraram as 11 tecnologias de `src/data/stack.ts` (só nomes e ícones, sem níveis), com SVGs inline em `src/components/ui/stack-icons.tsx` sobre círculos claros fixos (`bg-tile`) para manter o contraste nos dois temas.
+
+- **Layout do site:** removidos o badge, título, botão e fundo quadriculado da referência; a seção segue o cabeçalho “Minhas *stacks*.”, os tokens de tema e o `shell` das demais seções.
+
+- **Duas faixas opostas:** uma para cada lado, com a segunda começando na metade da lista; o trilho duplicado e os keyframes em `src/index.css` (`0` → `-50%`) fecham o loop sem emenda, com duração proporcional à largura (~42 px/s) e pausa no hover.
+
+
+
+- **Fallback e desempenho:** com `prefers-reduced-motion` vira grade estática (`3`/`6` colunas); para leitores de tela há uma lista `sr-only` com os nomes; as faixas só são montadas a 600 px da viewport, com altura reservada para evitar layout shift.
+
+
+
 
 ---
 
