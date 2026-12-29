@@ -121,7 +121,9 @@ export function Hero({ ready }: { ready: boolean }) {
                 ))}
               </motion.h1>
 
-              {/* Retrato: mesma célula do nome. Largura em vw + teto em vh para caber em telas baixas. */}
+              {/* Retrato circular: mesma célula do nome. Largura em vw + teto em vh para caber em telas
+                  baixas; o corte redondo revela o nome nos cantos, e o anel de superfície + filete
+                  separam a foto do nome gigante tanto no tema claro quanto no escuro. */}
               <motion.figure
                 style={reduced ? STAGE_CELL : { ...STAGE_CELL, x: photoX, y: photoY }}
                 className="relative z-10 w-[min(calc(16vw_+_5.5rem),36vh)]"
@@ -130,20 +132,22 @@ export function Hero({ ready }: { ready: boolean }) {
                   initial={reduced ? false : { opacity: 0, y: 26, scale: 0.96 }}
                   animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 26, scale: 0.96 }}
                   transition={reduced ? { duration: 0 } : { duration: 1, ease: EASE, delay: 0.22 }}
-                  className="relative aspect-[5/6] w-full overflow-hidden rounded-[1.6rem] border border-ink/10 bg-surface shadow-[0_34px_60px_-34px_rgba(12,11,10,0.6)] sm:rounded-[2rem]"
+                  className="relative aspect-square w-full rounded-full border border-ink/15 bg-surface p-[clamp(0.3rem,0.6vw,0.5rem)] shadow-[0_34px_60px_-34px_rgba(12,11,10,0.6)]"
                 >
-                  <img
-                    src={profile.photoUrl}
-                    srcSet={profile.photoSrcSet}
-                    sizes="(min-width: 1024px) 320px, (min-width: 640px) 230px, 150px"
-                    alt={t.hero.photoAlt}
-                    width={1080}
-                    height={1296}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                    className="size-full object-cover"
-                  />
+                  <div className="size-full overflow-hidden rounded-full border border-ink/10 bg-paper">
+                    <img
+                      src={profile.photoUrl}
+                      srcSet={profile.photoSrcSet}
+                      sizes="(min-width: 1024px) 320px, (min-width: 640px) 230px, 150px"
+                      alt={t.hero.photoAlt}
+                      width={1080}
+                      height={1296}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="size-full object-cover"
+                    />
+                  </div>
                 </motion.div>
               </motion.figure>
             </div>
