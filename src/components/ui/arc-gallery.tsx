@@ -13,7 +13,8 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
  *    receber foco (CSS .arc-list:focus-within) e, ao focar um item, a fita desliza até o projeto.
  *    O painel é focável e responde a ArrowLeft / ArrowRight.
  * 5. Toque: arrastar com um dedo gira a fita; o scroll vertical continua com a página (touch-pan-y).
- *    Cliques abrem o link em nova aba (window.open), e não mais na mesma aba.
+ *    Cada painel desenhado recebe um <a> transparente por cima (título, foto e legenda), então
+ *    clicar/tocar abre o projeto em nova aba como num link nativo (clique do meio e Ctrl+clique inclusos).
  */
 
 export type ArcItem = {
@@ -159,6 +160,7 @@ function ArcGallery({
 }: Props) {
   const panel = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const linksLayer = useRef<HTMLDivElement>(null);
   const settings = useRef({ curve, split, parallax });
   const unsupportedRef = useRef(onUnsupported);
   const focusItemRef = useRef<(index: number) => void>(() => undefined);
@@ -178,7 +180,8 @@ function ArcGallery({
   useEffect(() => {
     const pane = panel.current;
     const el = canvas.current;
-    if (!pane || !el) return;
+    const layer = linksLayer.current;
+    if (!pane || !el || !layer) return;
     const dot = pane.querySelector<HTMLDivElement>("[data-cursor]");
     const gl = el.getContext("webgl2", { premultipliedAlpha: true, antialias: true });
     if (!gl) {
@@ -362,6 +365,10 @@ function ArcGallery({
       const img = w / ratio;
       size = { w, h: top + img + cap * (1.1 + 1.35 * 3), img, top, name, cap, wrap };
       gap = phone ? 14 : upright ? 18 : 22;
+      for (const a of linkPool) {
+        a.style.width = `${size.w}px`;
+        a.style.height = `${size.h}px`;
+      }
       paintAll();
     };
 
@@ -371,12 +378,31 @@ function ArcGallery({
     const pos = { x: 0, v: 0 }; // where the strip is, in panels, on a soft spring
     const bend = { x: 0, v: 0 };
     // Dragging or swiping moves the strip too, with a throw that carries and slows.
-    const drag = { off: 0, vel: 0, down: false, x: 0, t: 0, v: 0, moved: 0, id: -1 };
+    // `active` só liga depois de passar do limiar (slop): trepidação de um clique/toque não vira arrasto.
+    const drag = { off: 0, vel: 0, down: false, active: false, x: 0, startX: 0, slop: 6, t: 0, v: 0, id: -1 };
     let born = performance.now();
     const ptr = { x: 0, y: 0, tx: 0, ty: 0, on: 0, inside: false };
     let hovered = -1;
-    // Where each panel was drawn last frame, so a tap can find what it landed on.
-    const hits: { x: number; i: number }[] = [];
+
+    // Links nativos invisíveis por cima de cada painel desenhado: clique, toque, botão do meio e
+    // Ctrl+clique abrem o projeto em nova aba sem depender de window.open (que o navegador pode bloquear).
+    const linkPool: HTMLAnchorElement[] = [];
+    let workingLinks = 0;
+    const acquireLink = (slot: number) => {
+      let a = linkPool[slot];
+      if (!a) {
+        a = document.createElement("a");
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.draggable = false;
+        a.tabIndex = -1;
+        a.setAttribute("aria-hidden", "true");
+        a.style.cssText = `position:absolute;left:50%;top:50%;display:block;width:${size.w}px;height:${size.h}px;pointer-events:auto;cursor:pointer;border-radius:12px;will-change:transform;-webkit-user-drag:none;`;
+        layer.appendChild(a);
+        linkPool[slot] = a;
+      }
+      return a;
+    };
 
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - then) / 1000);
@@ -426,8 +452,9 @@ function ArcGallery({
       gl.uniform1f(U.radius, 10);
       const { parallax: parNow } = settings.current;
       const cy = H * 0.075;
+      const dist = Math.max(900, W * 1.1);
       hovered = -1;
-      hits.length = 0;
+      let usedLinks = 0;
       let cursorMoving = false;
       // Every panel is drawn wherever its place on the loop falls on screen, as often as it fits, so even a short
       // list fills the strip.
@@ -453,12 +480,33 @@ function ArcGallery({
         gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, textures[i] ?? null);
         gl.uniform2f(U.center, x, cy);
-        hits.push({ x, i });
         gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
-        // Over the picture of this panel?
-        const top = cy - size.h / 2 + size.top;
-        if (ptr.inside && !drag.down && Math.abs(ptr.tx - x) < size.w / 2 && ptr.ty > top && ptr.ty < top + size.img) hovered = i;
+
+        // O <a> invisível acompanha o painel: mesma onda/escala do shader e a subida da revelação.
+        const item = items[i];
+        const link = acquireLink(usedLinks++);
+        if (item && link.dataset.item !== String(i)) {
+          link.dataset.item = String(i);
+          link.href = item.href;
+        }
+        const nx = x / (W * 0.5);
+        const swell = Math.exp(-((nx / 0.5) ** 2));
+        const z = bend.x * dist * (0.2 * swell - 0.1);
+        const sc = dist / (dist - z);
+        const lx = x * sc;
+        const ly = cy * sc + (1 - rv) * size.h * 0.22 * sc;
+        link.style.display = "block";
+        link.style.transform = `translate(-50%, -50%) translate(${lx.toFixed(2)}px, ${ly.toFixed(2)}px) scale(${sc.toFixed(4)})`;
+
+        // O painel inteiro (título, foto e legenda) responde ao hover — não só a foto.
+        const top = cy - size.h / 2;
+        if (ptr.inside && !drag.down && Math.abs(ptr.tx - x) < size.w / 2 && ptr.ty > top && ptr.ty < top + size.h) hovered = i;
       }
+      for (let j = usedLinks; j < workingLinks; j++) {
+        const stale = linkPool[j];
+        if (stale) stale.style.display = "none";
+      }
+      workingLinks = usedLinks;
 
       // The round button eases after the pointer and grows in over a picture.
       if (dot) {
@@ -470,7 +518,6 @@ function ArcGallery({
         ptr.on += (onGoal - ptr.on) * (1 - Math.exp(-dt * 9));
         dot.style.transform = `translate3d(${(W / 2 + ptr.x).toFixed(1)}px, ${(H / 2 + ptr.y).toFixed(1)}px, 0) translate(-50%, -50%) scale(${ptr.on.toFixed(3)})`;
       }
-      el.style.cursor = hovered >= 0 ? "pointer" : "";
 
       // Rest once the reveal is done and the strip, the swell and the cursor have all settled, or when off screen; the
       // wheel, the pointer or a resize wakes it.
@@ -556,20 +603,30 @@ function ArcGallery({
     const onDown = (e: PointerEvent) => {
       if (e.button !== 0) return;
       drag.down = true;
+      drag.active = false;
       drag.id = e.pointerId;
       drag.x = e.clientX;
+      drag.startX = e.clientX;
+      // No toque um dedo treme alguns pixels ao tocar: só vira arrasto depois de um limiar maior.
+      drag.slop = e.pointerType === "touch" ? 10 : 6;
       drag.t = performance.now();
       drag.v = 0;
       drag.vel = 0;
-      drag.moved = 0;
       wake();
     };
     const onDrag = (e: PointerEvent) => {
       if (!drag.down || e.pointerId !== drag.id) return;
+      if (!drag.active) {
+        const total = e.clientX - drag.startX;
+        if (Math.abs(total) < drag.slop) return;
+        drag.active = true;
+        drag.x = drag.startX + Math.sign(total) * drag.slop;
+        drag.t = performance.now();
+        drag.v = 0;
+        if (!pane.hasPointerCapture(e.pointerId)) pane.setPointerCapture(e.pointerId);
+      }
       const now = performance.now();
       const dx = e.clientX - drag.x;
-      drag.moved += Math.abs(dx);
-      if (drag.moved > 6 && !pane.hasPointerCapture(e.pointerId)) pane.setPointerCapture(e.pointerId);
       const step = Math.max(1, size.w + gap);
       drag.off -= dx / step;
       const v = -dx / step / Math.max(0.008, (now - drag.t) / 1000);
@@ -581,24 +638,16 @@ function ArcGallery({
     const onUp = (e: PointerEvent) => {
       if (!drag.down || e.pointerId !== drag.id) return;
       drag.down = false;
-      drag.vel = clamp(drag.v, -6, 6);
+      drag.vel = drag.active ? clamp(drag.v, -6, 6) : 0;
       wake();
     };
-    // A click opens the panel under the cursor; a tap (no cursor on touch) opens the picture it landed on.
-    const onClick = (e: MouseEvent) => {
-      if (drag.moved > 6) return;
-      let at = hovered;
-      if (at < 0) {
-        const b = pane.getBoundingClientRect();
-        const tx = e.clientX - b.left - b.width / 2;
-        const ty = e.clientY - b.top - b.height / 2;
-        const top = H * 0.075 - size.h / 2 + size.top;
-        const hit = hits.find((h) => Math.abs(tx - h.x) < size.w / 2 && ty > top && ty < top + size.img);
-        if (hit) at = hit.i;
+    // Abrir o projeto é papel dos <a> nativos sobre os painéis. Depois de um arrasto o navegador
+    // ainda pode disparar click no link: cancela para não abrir o projeto sem querer.
+    const onClickCapture = (e: MouseEvent) => {
+      if (drag.active) {
+        e.preventDefault();
+        e.stopPropagation();
       }
-      // Nova aba: o visitante não perde o portfólio ao abrir o projeto.
-      const target = at >= 0 ? items[at] : undefined;
-      if (target) window.open(target.href, "_blank", "noopener,noreferrer");
     };
     // O scroll VERTICAL nunca é capturado: a página passa pela seção normalmente.
     // Só gestos horizontais (trackpad: deltaX dominante; mouse: Shift + roda) giram a fita.
@@ -647,7 +696,7 @@ function ArcGallery({
     pane.addEventListener("pointerup", onUp);
     pane.addEventListener("pointercancel", onUp);
     pane.addEventListener("keydown", onKeyDown);
-    el.addEventListener("click", onClick);
+    pane.addEventListener("click", onClickCapture, true);
     return () => {
       disposed = true;
       focusItemRef.current = () => undefined;
@@ -671,7 +720,10 @@ function ArcGallery({
       pane.removeEventListener("pointerup", onUp);
       pane.removeEventListener("pointercancel", onUp);
       pane.removeEventListener("keydown", onKeyDown);
-      el.removeEventListener("click", onClick);
+      pane.removeEventListener("click", onClickCapture, true);
+      layer.replaceChildren();
+      linkPool.length = 0;
+      workingLinks = 0;
       // Free what we made, but keep the context: React's dev double mount hands the same canvas back.
       textures.forEach((t) => t && gl.deleteTexture(t));
       photos.forEach((t) => t && gl.deleteTexture(t));
@@ -701,6 +753,8 @@ function ArcGallery({
           {hint}
         </p>
         <canvas ref={canvas} className="absolute inset-0 h-full w-full" aria-hidden="true" />
+        {/* Links nativos invisíveis sobre cada painel (posicionados a cada frame pelo efeito acima). */}
+        <div ref={linksLayer} data-links aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]" />
         {cursor && (
           <div
             data-cursor
