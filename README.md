@@ -46,13 +46,13 @@ Para ativar: crie uma access key em [web3forms.com](https://web3forms.com) usand
 
 O componente original `ArcGallery` (React Hive / reacthive.dev) foi trazido para `src/components/ui/arc-gallery.tsx` e adaptado:
 
-1. **Scroll vertical nunca travado:** o handler de roda só intercepta gestos horizontais (`deltaX` dominante ou `Shift` + roda), com `preventDefault` + `stopPropagation` para o Lenis não rolar a página junto; a roda vertical passa direto para a página.
-2. **Fallback acessível:** `onUnsupported` avisa a seção em caso de WebGL2 ausente ou perda de contexto, e a seção troca para a grade; com `prefers-reduced-motion` o canvas nem é montado.
-3. **Cores e textos do site:** `accent`, `ink` e textos acessíveis vêm das props e do idioma ativo (tema claro/escuro em hex/rgba, já que o canvas não lê variáveis CSS).
-4. **Acessibilidade:** `role="group"`, `aria-roledescription`, dica `sr-only`, lista `sr-only` com faixa visível ao foco, navegação por setas e foco que gira a fita.
-5. **Toque:** arrasto com um dedo com `setPointerCapture`; cliques abrem links em nova aba (`window.open` com `noopener,noreferrer`).
-6. **Lazy loading:** `React.lazy(() => import(...))` em `Projects.tsx`, acionado quando a seção se aproxima da viewport (`IntersectionObserver` com margem). O fallback do `Suspense` é um palco provisório de `100svh` (mesma altura do carrossel, com texto de status) — a grade acessível só é usada sem WebGL2, com perda de contexto ou com `prefers-reduced-motion`.
-7. **Robustez:** título longo encolhe para caber no painel, imagens com erro não deixam o painel em branco, e a limpeza de efeitos tolera o duplo mount do `StrictMode`.
+- **Scroll vertical nunca travado:** o handler de roda só intercepta gestos horizontais (`deltaX` dominante ou `Shift` + roda), com `preventDefault` + `stopPropagation` para o Lenis não rolar a página junto; a roda vertical passa direto para a página.
+- **Fallback acessível:** `onUnsupported` avisa a seção em caso de WebGL2 ausente ou perda de contexto, e a seção troca para a grade; com `prefers-reduced-motion` o canvas nem é montado.
+- **Cores e textos do site:** `accent`, `ink` e textos acessíveis vêm das props e do idioma ativo (tema claro/escuro em hex/rgba, já que o canvas não lê variáveis CSS).
+- **Acessibilidade:** `role="group"`, `aria-roledescription`, dica `sr-only`, lista `sr-only` com faixa visível ao foco, navegação por setas e foco que gira a fita.
+- **Toque:** arrasto com um dedo com `setPointerCapture`; cliques abrem links em nova aba (`window.open` com `noopener,noreferrer`).
+- **Lazy loading:** `React.lazy(() => import(...))` em `Projects.tsx`, acionado quando a seção se aproxima da viewport (`IntersectionObserver` com margem). O fallback do `Suspense` é um palco provisório de `100svh` (mesma altura do carrossel, com texto de status) — a grade acessível só é usada sem WebGL2, com perda de contexto ou com `prefers-reduced-motion`.
+- **Robustez:** título longo encolhe para caber no painel, imagens com erro não deixam o painel em branco, e a limpeza de efeitos tolera o duplo mount do `StrictMode`.
 
 ---
 
@@ -60,10 +60,27 @@ O componente original `ArcGallery` (React Hive / reacthive.dev) foi trazido para
 
 A seção Stack usa como referência o `integration-hero` (`IntegrationHero`) do [21st.dev](https://21st.dev), adaptado ao portfólio:
 
+<<<<<<< HEAD
 - **Conteúdo próprio:** as logos de integrações viraram as 11 tecnologias de `src/data/stack.ts` (só nomes e ícones, sem níveis), com SVGs inline em `src/components/ui/stack-icons.tsx` sobre círculos claros fixos (`bg-tile`) para manter o contraste nos dois temas.
 - **Layout do site:** removidos o badge, título, botão e fundo quadriculado da referência; a seção segue o cabeçalho “Minhas *stacks*.”, os tokens de tema e o `shell` das demais seções.
 - **Duas faixas opostas:** uma para cada lado, com a segunda começando na metade da lista; o trilho duplicado e os keyframes em `src/index.css` (`0` → `-50%`) fecham o loop sem emenda, com duração proporcional à largura (~42 px/s) e pausa no hover.
 - **Fallback e desempenho:** com `prefers-reduced-motion` vira grade estática (`3`/`6` colunas); para leitores de tela há uma lista `sr-only` com os nomes; as faixas só são montadas a 600 px da viewport, com altura reservada para evitar layout shift.
+=======
+![Tela das Stacks](docs/Stacks-dark.png)
+
+- **Conteúdo próprio:** as logos de integrações viraram as 11 tecnologias de `src/data/stack.ts` (só nomes e ícones, sem níveis), com SVGs inline em `src/components/ui/stack-icons.tsx` sobre círculos claros fixos (`bg-tile`) para manter o contraste nos dois temas.
+
+- **Layout do site:** removidos o badge, título, botão e fundo quadriculado da referência; a seção segue o cabeçalho “Minhas *stacks*.”, os tokens de tema e o `shell` das demais seções.
+
+- **Duas faixas opostas:** uma para cada lado, com a segunda começando na metade da lista; o trilho duplicado e os keyframes em `src/index.css` (`0` → `-50%`) fecham o loop sem emenda, com duração proporcional à largura (~42 px/s) e pausa no hover.
+
+
+
+- **Fallback e desempenho:** com `prefers-reduced-motion` vira grade estática (`3`/`6` colunas); para leitores de tela há uma lista `sr-only` com os nomes; as faixas só são montadas a 600 px da viewport, com altura reservada para evitar layout shift.
+
+
+
+>>>>>>> 1a9b1e870d3bd674081f53679e8b0b849b5bde1d
 
 ---
 
