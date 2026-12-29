@@ -58,15 +58,12 @@ O componente original `ArcGallery` (React Hive / reacthive.dev) foi trazido para
 
 ## Seção Stack — adaptações
 
-A seção Stack parte da referência `integration-hero` (`IntegrationHero`), componente do [21st.dev](https://21st.dev), e foi adaptada ao portfólio:
+A seção Stack usa como referência o `integration-hero` (`IntegrationHero`) do [21st.dev](https://21st.dev), adaptado ao portfólio:
 
-1. **Conteúdo real:** as logos genéricas de integrações (imagens PNG no CDN do 21st.dev) viraram as 11 tecnologias de `src/data/stack.ts` — React, TypeScript, JavaScript, Vite, Tailwind CSS, Vercel, Next.js, Nest.js, Bootstrap, Node.js e MySQL — só nomes e ícones, sem níveis ou porcentagens.
-2. **Sem o bloco hero da referência:** badge, título, parágrafo, botão “Get started”, fundo quadriculado e as cores fixas branco/preto saíram; a seção usa o cabeçalho do site (“Minhas *stacks*.”), o rótulo `03 — Stack`, os tokens de tema (`paper`, `ink`, `muted`, `line`, `accent`) e o mesmo `shell` das outras seções.
-3. **Duas faixas em sentidos opostos:** a primeira corre para a esquerda e a segunda para a direita, começando na metade da lista para os trilhos não ficarem alinhados; cada faixa é duplicada (`[...half, ...half]`) e os `@keyframes` (`chl-marquee-left`/`chl-marquee-right`, em `src/index.css`) vão de `0` a `-50%` para o laço fechar sem emenda. A duração é calculada pela largura do trilho (~42 px/s), então a velocidade não muda com o tamanho da lista, e a segunda faixa é ~12% mais lenta.
-4. **Animações em CSS puro:** a referência usava `<style jsx>` e um projeto Next.js; aqui o `styled-jsx` não existe no Vite, então os keyframes e o `.stack-marquee-track` vivem no CSS global. Em dispositivos com hover, as faixas pausam ao passar o mouse (`.stack-marquee:hover .stack-marquee-track`) para dar tempo de ler o nome.
-5. **Ícones inline e contraste nos dois temas:** as logos coloridas ficam em `src/components/ui/stack-icons.tsx` (SVGs dos conjuntos Logos do Iconify e Simple Icons, embutidos sem requisição externa), cada uma dentro de um círculo de fundo claro fixo (`bg-tile`) que segura o contraste no tema escuro; no hover o círculo sobe de leve, a borda fica `accent` e o nome acende.
-6. **Acessibilidade e movimento reduzido:** as faixas animadas são `aria-hidden="true"` e a lista acessível (`ul` `sr-only` com os nomes) fica logo abaixo; com `prefers-reduced-motion`, o marquee não é montado e a seção vira uma grade estática (`3`/`6` colunas) com os mesmos tiles.
-7. **Carregamento sob demanda:** as duas faixas (tiles + SVGs) só são montadas quando a seção chega a 600 px da viewport (`useInViewOnce`), com altura mínima reservada para não gerar layout shift; os gradientes de fade nas bordas usam `paper` → transparente.
+- **Conteúdo próprio:** as logos de integrações viraram as 11 tecnologias de `src/data/stack.ts` (só nomes e ícones, sem níveis), com SVGs inline em `src/components/ui/stack-icons.tsx` sobre círculos claros fixos (`bg-tile`) para manter o contraste nos dois temas.
+- **Layout do site:** removidos o badge, título, botão e fundo quadriculado da referência; a seção segue o cabeçalho “Minhas *stacks*.”, os tokens de tema e o `shell` das demais seções.
+- **Duas faixas opostas:** uma para cada lado, com a segunda começando na metade da lista; o trilho duplicado e os keyframes em `src/index.css` (`0` → `-50%`) fecham o loop sem emenda, com duração proporcional à largura (~42 px/s) e pausa no hover.
+- **Fallback e desempenho:** com `prefers-reduced-motion` vira grade estática (`3`/`6` colunas); para leitores de tela há uma lista `sr-only` com os nomes; as faixas só são montadas a 600 px da viewport, com altura reservada para evitar layout shift.
 
 ---
 
